@@ -2,6 +2,7 @@ import type { Artikel } from "@/lib/artikel-data";
 import type { AuthorId } from "@/lib/authors";
 import { AUTHORS } from "@/lib/authors";
 import { ARTICLES_PER_PAGE, EXCLUDED_ARTICLE_SLUG } from "@/lib/seo-route-rules";
+import { WordPressUnavailableError } from "@/lib/wordpress-unavailable";
 
 /** Base URL of the headless WordPress CMS. */
 export const WP_API_BASE =
@@ -502,6 +503,12 @@ let wpTrippedAt = 0;
 const WP_BREAKER_THRESHOLD = 2;
 const WP_BREAKER_COOLDOWN_MS = 30_000;
 
+export function resetWordPressRequestStateForTests(): void {
+  WP_CACHE.clear();
+  wpFailures = 0;
+  wpTrippedAt = 0;
+}
+
 function recordWpFailure(): void {
   wpFailures += 1;
   // (Re)open the breaker; a failed half-open probe restarts the cooldown.
@@ -736,7 +743,7 @@ export async function fetchArticleBySlug(slug: string): Promise<ArtikelView | nu
   const result = await wpFetchResult<WordPressPost[]>(
     `/posts?slug=${encodeURIComponent(slug)}&status=publish`,
   );
-  if (!result.ok) throw new Error("Artikel WordPress tidak dapat diakses. Silakan coba lagi.");
+  if (!result.ok) throw new WordPressUnavailableError();
   const post = result.data[0];
   if (!post) return null;
   const [categories, media, wpAuthor] = await Promise.all([

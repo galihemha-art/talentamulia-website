@@ -57,3 +57,7 @@
 - [x] logo.jpg + bu-lia.jpg di kedua folder — nama file persis seperti dipanggil HTML.
 - [x] Route /ayah-hadir dan /detox-gadget mengarah ke halaman statis masing-masing dengan window.location.replace.
 - [x] Validasi: kedua halaman 200, judul & H1 benar, logo & foto Bu Lia termuat, 0 resource 404, tanpa console error baru (peringatan ikon sama dengan /siap-sd); tidak menyentuh halaman lain.
+
+## SSR artikel saat WordPress tidak tersedia
+- [x] /artikel/:slug mengembalikan 503, Retry-After: 120 dan Cache-Control: no-store saat CMS gagal atau circuit breaker terbuka; artikel valid 200, slug kosong 404, redirect 301 tetap.
+- [x] Uji entry SSR src/server.ts dengan fetch WordPress tiruan dan reset breaker antar-tes; 4 tes SSR dan 32 tes keseluruhan lulus.
