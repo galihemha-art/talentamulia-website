@@ -27,6 +27,8 @@ export const ARTICLE_MERGE_REDIRECTS: ArticleMergeTable = {
   "konsultasi-psikologi-online-solusi-praktis-membangun-komunikasi-sehat-bersama-pasangan": "/artikel/konseling-pernikahan-online-solusi-praktis-profesional-mengatasi-konflik-pasangan",
   "konsultasi-psikologi-online-untuk-masalah-komunikasi-pasangan-solusi-terpercaya-kembali-harmonis": "/artikel/konseling-pernikahan-online-solusi-praktis-profesional-mengatasi-konflik-pasangan",
   "konsultasi-psikologi-online-untuk-pasangan-yang-sulit-menemukan-titik-temu-di-talenta-mulia": "/artikel/konseling-pernikahan-online-solusi-praktis-profesional-mengatasi-konflik-pasangan",
+  // Perbaikan slug rusak
+  "__trashed-5": "/artikel/kapan-perusahaan-membutuhkan-pemetaan-talenta-bukan-sekadar-psikotes",
 };
 
 const ARTICLE_PATH_PREFIX = "/artikel/";

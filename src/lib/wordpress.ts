@@ -499,7 +499,10 @@ function toIsoDate(value: string): string {
 const WP_CACHE = new Map<string, Promise<unknown>>();
 let wpFailures = 0;
 
-async function wpRequest<T>(path: string): Promise<T | null> {
+/** Distinguishes "WordPress answered with no match" from "the request failed". */
+type WpOutcome<T> = { ok: true; data: T } | { ok: false };
+
+async function wpRequest<T>(path: string): Promise<WpOutcome<T>> {
   try {
     const res = await fetch(`${WP_V2}${path}`, {
       headers: { Accept: "application/json" },
@@ -508,26 +511,31 @@ async function wpRequest<T>(path: string): Promise<T | null> {
     if (!res.ok) {
       wpFailures += 1;
       console.error(`WordPress request failed [${res.status}] ${path}`);
-      return null;
+      return { ok: false };
     }
     wpFailures = 0;
-    return (await res.json()) as T;
+    return { ok: true, data: (await res.json()) as T };
   } catch (error) {
     wpFailures += 1;
     console.error(`WordPress request error ${path}:`, error);
-    return null;
+    return { ok: false };
   }
 }
 
-async function wpFetch<T>(path: string): Promise<T | null> {
-  if (wpFailures >= 2) return null;
+async function wpFetchResult<T>(path: string): Promise<WpOutcome<T>> {
+  if (wpFailures >= 2) return { ok: false };
   const cached = WP_CACHE.get(path);
-  if (cached) return (await cached) as T | null;
+  if (cached) return (await cached) as WpOutcome<T>;
   const pending = wpRequest<T>(path);
   WP_CACHE.set(path, pending);
   const result = await pending;
-  if (result === null) WP_CACHE.delete(path);
+  if (!result.ok) WP_CACHE.delete(path);
   return result;
+}
+
+async function wpFetch<T>(path: string): Promise<T | null> {
+  const result = await wpFetchResult<T>(path);
+  return result.ok ? result.data : null;
 }
 
 export async function fetchCategories(): Promise<WordPressCategory[]> {
@@ -708,12 +716,14 @@ export async function fetchPublishedArticles(limit = 50): Promise<ArtikelView[]>
   return posts.filter((p) => p.slug !== EXCLUDED_ARTICLE_SLUG).map((p) => toArtikelView(p, categories, media.get(p.featured_media ?? 0)));
 }
 
-/** Single published post by slug, or null when missing/unreachable. */
+/** Single published post by slug, or null when WordPress answered with no match.
+ *  Throws when the request itself fails so a CMS outage is never served as a 404. */
 export async function fetchArticleBySlug(slug: string): Promise<ArtikelView | null> {
-  const posts = await wpFetch<WordPressPost[]>(
+  const result = await wpFetchResult<WordPressPost[]>(
     `/posts?slug=${encodeURIComponent(slug)}&status=publish`,
   );
-  const post = posts?.[0];
+  if (!result.ok) throw new Error("Artikel WordPress tidak dapat diakses. Silakan coba lagi.");
+  const post = result.data[0];
   if (!post) return null;
   const [categories, media, wpAuthor] = await Promise.all([
     fetchCategories(),

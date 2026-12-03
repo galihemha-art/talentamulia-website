@@ -1,5 +1,5 @@
 import { canonicalLink, ogUrl } from "@/lib/seo";
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CalendarClock, Clock } from "lucide-react";
 import { ARTIKEL, formatTanggal, isTanggalBerbeda, readingTime, wordCount } from "@/lib/artikel-data";
 import { AUTHORS } from "@/lib/authors";
@@ -40,13 +40,19 @@ export const Route = createFileRoute("/artikel/$slug")({
       return { artikel: wp, pool: all.length > 0 ? all : [wp] };
     }
     const local = ARTIKEL.find((a) => a.slug === params.slug);
-    return {
-      artikel: local ? localToView(local) : null,
-      pool: ARTIKEL.map(localToView),
-    };
+    if (local) return { artikel: localToView(local), pool: ARTIKEL.map(localToView) };
+    throw notFound();
   },
   head: ({ params, loaderData }) => {
     const a = loaderData?.artikel ?? null;
+    if (!a) {
+      return {
+        meta: [
+          { title: "Artikel tidak ditemukan — Talenta Mulia" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
     const seo = a?.enhancement?.seo;
     const title =
       seo?.metaTitle ??

@@ -47,10 +47,11 @@ describe("Owner SEO rules", () => {
   test("merge list has no chained or invalid targets", () => {
     expect(articleMergeRedirectProblems()).toEqual([]);
   });
-  test("merge list covers both merge groups", () => {
-    expect(Object.keys(ARTICLE_MERGE_REDIRECTS).length).toBe(9);
+  test("merge list covers both merge groups and the broken-slug fix", () => {
+    expect(Object.keys(ARTICLE_MERGE_REDIRECTS).length).toBe(10);
     const targets = new Set(Object.values(ARTICLE_MERGE_REDIRECTS));
     expect([...targets].sort()).toEqual([
+      "/artikel/kapan-perusahaan-membutuhkan-pemetaan-talenta-bukan-sekadar-psikotes",
       "/artikel/konseling-pernikahan-online-solusi-praktis-profesional-mengatasi-konflik-pasangan",
       "/artikel/konseling-rumah-tangga-sidoarjo-solusi-profesional-pulihkan-komunikasi-dan-komitmen-pasangan",
     ]);
@@ -59,5 +60,8 @@ describe("Owner SEO rules", () => {
   });
   test("merge list does not touch the legacy consultation slug", () => {
     expect(articleMergeTarget("konsultasi-psikolog-online")).toBeNull();
+  });
+  test("broken WordPress slug redirects to the renamed article", () => {
+    expect(articleMergeTarget("__trashed-5")).toBe("/artikel/kapan-perusahaan-membutuhkan-pemetaan-talenta-bukan-sekadar-psikotes");
   });
 });
