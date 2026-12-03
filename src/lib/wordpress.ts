@@ -498,6 +498,15 @@ function toIsoDate(value: string): string {
 // stall server rendering or the production build.
 const WP_CACHE = new Map<string, Promise<unknown>>();
 let wpFailures = 0;
+let wpTrippedAt = 0;
+const WP_BREAKER_THRESHOLD = 2;
+const WP_BREAKER_COOLDOWN_MS = 30_000;
+
+function recordWpFailure(): void {
+  wpFailures += 1;
+  // (Re)open the breaker; a failed half-open probe restarts the cooldown.
+  if (wpFailures >= WP_BREAKER_THRESHOLD) wpTrippedAt = Date.now();
+}
 
 /** Distinguishes "WordPress answered with no match" from "the request failed". */
 type WpOutcome<T> = { ok: true; data: T } | { ok: false };
@@ -509,21 +518,26 @@ async function wpRequest<T>(path: string): Promise<WpOutcome<T>> {
       signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) {
-      wpFailures += 1;
+      recordWpFailure();
       console.error(`WordPress request failed [${res.status}] ${path}`);
       return { ok: false };
     }
     wpFailures = 0;
+    wpTrippedAt = 0;
     return { ok: true, data: (await res.json()) as T };
   } catch (error) {
-    wpFailures += 1;
+    recordWpFailure();
     console.error(`WordPress request error ${path}:`, error);
     return { ok: false };
   }
 }
 
 async function wpFetchResult<T>(path: string): Promise<WpOutcome<T>> {
-  if (wpFailures >= 2) return { ok: false };
+  // Open: fail fast during the cooldown. After it, let requests through
+  // (half-open); one success resets the counter, a failure re-opens it.
+  if (wpFailures >= WP_BREAKER_THRESHOLD && Date.now() - wpTrippedAt < WP_BREAKER_COOLDOWN_MS) {
+    return { ok: false };
+  }
   const cached = WP_CACHE.get(path);
   if (cached) return (await cached) as WpOutcome<T>;
   const pending = wpRequest<T>(path);
