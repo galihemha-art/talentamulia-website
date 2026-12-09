@@ -40,6 +40,7 @@ import { SITE_URL, canonicalLink, ogUrl } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: () => withPageSeo("/", {
     meta: [
+      { name: "business-profile-verification", content: "PXvKSy9hqcTV1VjE2QF10w4lk9h9G01yrlqr6q89W2M" },
       { title: "Talenta Mulia — Konsultasi Psikologi & Human Capital Sidoarjo, Jawa Timur" },
       {
         name: "description",
