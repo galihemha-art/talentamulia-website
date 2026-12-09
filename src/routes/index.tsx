@@ -18,7 +18,6 @@ import {
   Target,
   TrendingUp,
   Users,
-  Wifi,
 } from "lucide-react";
 import { maulidahImage } from "@/lib/team-images";
 const maulidah = maulidahImage.src;
@@ -91,6 +90,30 @@ export const Route = createFileRoute("/")({
               closes: "16:00",
             },
           ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: "Talenta Mulia",
+          legalName: "PT Talenta Mulia Indonesia",
+          url: SITE_URL,
+          founder: { "@id": `${SITE_URL}/#founder` },
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "@id": `${SITE_URL}/#founder`,
+          name: "Maulidah Muflichah",
+          honorificSuffix: "M.Psi., Psikolog., CHt.",
+          jobTitle: "Founder & Psikolog",
+          worksFor: { "@id": `${SITE_URL}/#organization` },
         }),
       },
     ],
@@ -239,52 +262,47 @@ function Beranda() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-surface-soft">
+      <section className="bg-hero-sky">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 lg:grid-cols-2 lg:py-16">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-1.5 text-xs font-semibold tracking-wide text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-hero-navy/20 bg-background px-4 py-1.5 text-xs font-semibold tracking-wide text-hero-navy">
               Pusat Konsultasi Terintegrasi
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-primary md:text-5xl"><PageH1Text>
-              Membantu individu, organisasi, dan institusi kesehatan tumbuh lebih baik.
+            <h1 className="mt-5 font-sans text-3xl font-extrabold leading-[1.15] tracking-tight text-hero-navy sm:text-4xl md:text-5xl"><PageH1Text>
+              Konsultan Psikologi dan Human Capital untuk Individu dan Organisasi
             </PageH1Text></h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Talenta Mulia menghadirkan layanan Psikologi, Executive Coaching, Leadership
-              Development, Assessment Center, Edukasi Kesehatan & Wellness, dan Healthcare Consulting yang
-              didukung oleh psikolog, dokter, executive coach, serta konsultan organisasi
-              berpengalaman.
+            <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-foreground md:text-lg">
+              Talenta Mulia adalah biro psikologi yang melayani konsultasi psikologi, asesmen karyawan dan psikotes seleksi, training SDM, serta edukasi parenting dan pendampingan sekolah. Layanan tersedia secara tatap muka di Sidoarjo dan online ke seluruh Indonesia.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+              Didampingi oleh psikolog M.Psi. dan Psikolog, Talenta Mulia menggabungkan ilmu psikologi dengan pendekatan yang sesuai kebutuhan keluarga, sekolah, dan perusahaan.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 to="/kontak"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-hero-navy px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
                 Buat Janji Konsultasi <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/solusi-korporat"
-                className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-background px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-hero-navy/30 bg-background px-6 py-3 text-sm font-semibold text-hero-navy transition-colors hover:bg-secondary"
               >
-                Ajukan Proposal Korporat
-              </Link>
-              <Link
-                to="/kontak"
-                className="inline-flex items-center gap-2 rounded-full bg-brand-gradient px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-              >
-                Minta Proposal Corporate <ArrowRight className="h-4 w-4" />
+                Ajukan Penawaran Layanan Korporat
               </Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
               {[
-                { icon: ShieldCheck, label: "Rahasia & Beretika" },
-                { icon: BadgeCheck, label: "Berbasis Bukti Ilmiah" },
-                { icon: Wifi, label: "Online & Offline" },
-              ].map(({ icon: Icon, label }) => (
-                <li key={label} className="inline-flex items-center gap-2">
-                  <Icon className="h-4 w-4 text-brand-blue" /> {label}
-                </li>
+                { title: "Konsultasi Psikologi", desc: "Individu, pasangan, dan keluarga, tatap muka atau online." },
+                { title: "Asesmen dan Psikotes Karyawan", desc: "Seleksi, pemetaan posisi, pengembangan SDM." },
+                { title: "Training dan Parenting", desc: "Untuk guru, orang tua, dan lingkungan sekolah." },
+              ].map((c) => (
+                <article key={c.title} className="rounded-2xl border border-hero-navy/10 bg-background p-4 shadow-soft">
+                  <h3 className="text-sm font-bold text-hero-navy">{c.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{c.desc}</p>
+                </article>
               ))}
-            </ul>
+            </div>
           </div>
           <div className="relative">
             <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-brand-gradient opacity-15 blur-2xl" />

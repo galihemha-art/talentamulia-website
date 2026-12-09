@@ -31,6 +31,8 @@
   --color-counseling: var(--counseling);
   --color-counseling-soft: var(--counseling-soft);
   --color-surface-soft: var(--surface-soft);
+  --color-hero-navy: var(--hero-navy);
+  --color-hero-sky: var(--hero-sky);
   --shadow-soft: var(--shadow-soft);
   --radius-sm: calc(var(--radius) - 4px);
 
@@ -101,6 +103,8 @@
   --counseling: oklch(0.48 0.09 190);
   --counseling-soft: oklch(0.97 0.022 190);
   --surface-soft: oklch(0.975 0.02 245);
+  --hero-navy: #1B4A6B;
+  --hero-sky: #EAF6FD;
   --gradient-brand: linear-gradient(100deg, var(--brand-magenta), var(--brand-blue));
   --shadow-soft: 0 18px 45px -25px color-mix(in oklab, var(--primary) 45%, transparent);
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;

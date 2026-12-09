@@ -206,7 +206,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
 
   "/": {
-    h1: "Konsultan Psikologi dan Human Capital di Sidoarjo untuk Individu dan Organisasi",
+    h1: "Konsultan Psikologi dan Human Capital untuk Individu dan Organisasi",
     title: "Talenta Mulia: Konsultan Psikologi & Human Capital Sidoarjo",
     description: "Talenta Mulia melayani konseling individu, asesmen, pelatihan kepemimpinan, dan pengembangan SDM untuk perusahaan di Sidoarjo, Surabaya, dan Jawa Timur.",
   },
