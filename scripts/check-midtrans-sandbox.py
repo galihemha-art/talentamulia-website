@@ -21,6 +21,7 @@ def main():
     origin = urllib.parse.urlsplit(args.url)
     allowed = {
         "https://talenta-mulia-hub.lovable.app",
+        "https://talentamulia.co.id",
         "https://project--3d9ec9b3-bcb6-448f-8e0f-d4e8bf37a9f6.lovable.app",
         "http://localhost:8080",
     }

@@ -94,3 +94,8 @@
 ## Webhook Midtrans 403 di situs publik
 - [x] Log alasan 403 tanpa nilai rahasia; publikasi ulang; konfigurasi server publik lengkap (pesan uji bertanda tangan 200).
 - [ ] Notifikasi asli Midtrans (pesanan uji TM-20261210-CUHDL, settlement) masih 403: tanda tangan Midtrans tidak cocok dengan MIDTRANS_SERVER_KEY tersimpan. Menunggu pemilik memastikan Server Key merchant M143243406 di dashboard Sandbox.
+
+## Midtrans Sandbox — notifikasi di situs publik (10 Dec 2026)
+- [x] Penyebab 403: Midtrans menandatangani notifikasi dengan Signature Secret Key, bukan Server Key. Kunci itu kini tersimpan sebagai MIDTRANS_SIGNATURE_KEY dan dipakai verifikasi.
+- [x] Webhook publik menerima notifikasi bertanda tangan benar (200, order jadi paid, email terkirim) dan menolak tanda tangan salah (403).
+- [ ] Notifikasi asli dari Midtrans untuk transaksi Sandbox yang dibayar di simulator: belum terkonfirmasi; pesanan uji baru tidak muncul di API status penyedia.
