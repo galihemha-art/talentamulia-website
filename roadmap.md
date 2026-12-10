@@ -108,4 +108,5 @@
 - [x] Teks iklan disetujui pemilik.
 - [x] Situs diterbitkan 11 Des 2026; formulir + pencatatan iklan diuji di situs publik.
 - [x] Pengukuran: konversi "formulir jadwal terkirim" di Google Ads + tag di situs dengan izin iklan terpisah (diuji di preview; perlu terbit).
-- [ ] Kesiapan & pembuatan kampanye Search (status jeda sampai disetujui).
+- [x] Kampanye Search dibuat dalam status jeda (ID 24626112421).
+- [ ] Aktifkan kampanye (menunggu permintaan pemilik).
