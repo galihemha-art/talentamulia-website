@@ -168,6 +168,31 @@ test("sandbox verifies with Server Key when a separate signature key is configur
   expect((await payments.handleMidtransWebhook(notification())).status).toBe(403);
 });
 
+test("provider notifications signed with the separate signature key are accepted", async () => {
+  const signatureKey = "separate-unit-test-fixture";
+  process.env["MIDTRANS_SIGNATURE_KEY"] = signatureKey;
+  const signed = (production) => {
+    const body = {
+      order_id: "TM-20261210-ABCDE",
+      status_code: "200",
+      gross_amount: "300000.00",
+      transaction_status: "pending",
+    };
+    body.signature_key = createHash("sha512")
+      .update(body.order_id + body.status_code + body.gross_amount + signatureKey)
+      .digest("hex");
+    if (production) process.env["MIDTRANS_IS_PRODUCTION"] = "true";
+    return new Request("https://app.example.com/api/public/midtrans-webhook", {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+  };
+  expect((await payments.handleMidtransWebhook(signed(false))).status).toBe(200);
+  expect((await payments.handleMidtransWebhook(signed(true))).status).toBe(200);
+  const rpc = calls.find((call) => call.path.endsWith("apply_midtrans_status"));
+  expect(rpc.body.p_status).toBe("paid");
+});
+
 test("public order status exposes only status, service name and amount", async () => {
   globalThis.fetch = async () =>
     json({

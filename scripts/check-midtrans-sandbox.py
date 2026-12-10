@@ -28,9 +28,10 @@ def main():
         sys.exit("Alamat tidak diizinkan; gunakan alamat proyek tanpa pengalihan.")
     if os.environ.get("MIDTRANS_IS_PRODUCTION") != "false":
         sys.exit("Pemeriksaan hanya berjalan jika MIDTRANS_IS_PRODUCTION=false.")
-    key = os.environ.get("MIDTRANS_SERVER_KEY", "")
+    # Midtrans signs notifications with the Signature Secret Key when one is configured.
+    key = os.environ.get("MIDTRANS_SIGNATURE_KEY", "") or os.environ.get("MIDTRANS_SERVER_KEY", "")
     if not key:
-        sys.exit("MIDTRANS_SERVER_KEY belum tersedia dalam lingkungan aman.")
+        sys.exit("MIDTRANS_SIGNATURE_KEY / MIDTRANS_SERVER_KEY belum tersedia dalam lingkungan aman.")
     body = {"order_id": "TM-00000000-PROBE", "status_code": "200", "gross_amount": "0.00"}
     endpoint = args.url.rstrip("/") + "/api/public/midtrans-webhook?sandbox_check=1"
     opener = urllib.request.build_opener(NoRedirect())
