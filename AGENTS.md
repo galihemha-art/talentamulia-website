@@ -23,3 +23,4 @@
 - Payment prices and availability come from the private services table; browser callbacks never mark orders paid, and apply_midtrans_status locks each order to prevent concurrent status regression.
 - Midtrans client configuration comes from MIDTRANS_CLIENT_KEY through the checkout DTO (publishable provider key only), not a VITE-prefixed secret; both keys and mode therefore switch together at runtime.
 - Webhook diagnostics use a signed zero-amount reserved Sandbox message on the same endpoint, never read or mutate orders, and are disabled in Production; diagnostic delivery is not proof of provider payment notification.
+- Pending order status reads reconcile directly with Midtrans when webhooks are delayed, matching order ID and amount before the locking RPC; provider errors never infer success.

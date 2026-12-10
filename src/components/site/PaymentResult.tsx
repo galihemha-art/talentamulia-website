@@ -27,7 +27,7 @@ export function PaymentResult({ orderId }: { orderId: string }) {
           : paid
             ? `Pembayaran Anda telah kami terima. Nomor pesanan: ${orderId}. Admin akan menghubungi Anda via WhatsApp untuk jadwal sesi.`
             : data.status === "pending"
-              ? "Menunggu pembayaran. Selesaikan sesuai instruksi Midtrans sebelum batas waktu."
+              ? "Menunggu konfirmasi pembayaran dari Midtrans. Jika sudah membayar, klik Periksa status kembali; jangan melakukan pembayaran ulang."
               : data.status === "refunded"
                 ? "Pembayaran telah dikembalikan. Hubungi kami untuk informasi refund."
                 : "Pembayaran belum berhasil atau kedaluwarsa. Silakan coba lagi atau hubungi kami via WhatsApp.";

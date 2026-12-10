@@ -70,6 +70,7 @@
 - [x] 41 tes lulus; seluruh harga diuji, semua rute 200, desktop/mobile, tabs, anchor, FAQ, WhatsApp, metadata dan sitemap diverifikasi; tanpa error browser/resource; belum publish.
 
 ## Pembayaran Midtrans — scope ketat, tanpa publish
+- [x] Pemeriksaan status mencocokkan nomor/jumlah langsung ke Midtrans saat notifikasi terlambat; pesanan TM-20261210-BJBKS tampil Pembayaran diterima di pratinjau; 16 tes server lulus.
 - [x] Tabel layanan, pesanan, penawaran privat dan harga dari server.
 - [x] Checkout, pemuatan Snap, webhook tervalidasi dan status pembayaran minimal; tes server memakai penyedia tiruan.
 - [x] Form penawaran tersimpan dan dikonfirmasi di Cloud, tanpa notifikasi otomatis atau dashboard admin.

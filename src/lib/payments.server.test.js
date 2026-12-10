@@ -12,7 +12,7 @@ const variables = [
   "SUPABASE_SERVICE_ROLE_KEY",
 ];
 const saved = Object.fromEntries(variables.map((key) => [key, process.env[key]]));
-let vite, payments, calls, service;
+let vite, payments, calls, service, storedOrder;
 const json = (value) => Response.json(value);
 const key = "unit-test-fixture-not-a-provider-credential";
 const input = {
@@ -41,6 +41,7 @@ beforeEach(() => {
   process.env["SUPABASE_URL"] = "https://database.example.com";
   process.env["SUPABASE_SERVICE_ROLE_KEY"] = "unit-test-database-fixture";
   calls = [];
+  storedOrder = { status: "pending", amount: 300000, services: { name: "Konsultasi Psikologi" } };
   service = {
     slug: "konsultasi-psikologi",
     name: "Konsultasi Psikologi",
@@ -64,7 +65,8 @@ beforeEach(() => {
         transaction_id: "test-transaction",
       });
     if (path.endsWith("/orders") && (options.method ?? "GET") === "GET")
-      return json({ amount: 300000 });
+      return json(storedOrder);
+    if (path.endsWith("apply_midtrans_status")) storedOrder.status = body.p_status;
     return new Response(null, { status: 204 });
   };
 });
@@ -198,4 +200,39 @@ test("diagnostic refuses real order IDs and nonzero amounts without touching ord
   expect((await payments.handleMidtransWebhook(diagnostic({ gross_amount: "1.00" }))).status).toBe(400);
   expect((await payments.handleMidtransWebhook(diagnostic({ status_code: "201" }))).status).toBe(400);
   expect(calls).toEqual([]);
+});
+test("pending order is reconciled against confirmed provider status when webhook is missing", async () => {
+  expect(await payments.getOrderStatus("TM-20261210-ABCDE")).toEqual({
+    status: "paid", amount: 300000, service_name: "Konsultasi Psikologi",
+  });
+  const rpc = calls.find((call) => call.path.endsWith("apply_midtrans_status"));
+  expect(rpc.body.p_amount).toBe(300000);
+  expect(rpc.body.p_notification.source).toBe("status_check");
+  expect(rpc.body.p_notification).not.toHaveProperty("signature_key");
+});
+test("status check cannot reconcile a different order or mismatched amount", async () => {
+  const stub = globalThis.fetch;
+  for (const changed of [{ order_id: "TM-20261210-WRONG" }, { gross_amount: "1.00" }]) {
+    calls = [];
+    globalThis.fetch = async (url, options) => {
+      if (new URL(url).pathname.endsWith("/status")) return json({
+        order_id: "TM-20261210-ABCDE", gross_amount: "300000.00", transaction_status: "settlement", ...changed,
+      });
+      return stub(url, options);
+    };
+    expect((await payments.getOrderStatus("TM-20261210-ABCDE")).status).toBe("pending");
+    expect(calls.some((call) => call.path.endsWith("apply_midtrans_status"))).toBe(false);
+  }
+});
+test("provider outage leaves a pending order unchanged", async () => {
+  const stub = globalThis.fetch;
+  globalThis.fetch = async (url, options) => new URL(url).pathname.endsWith("/status")
+    ? new Response(null, { status: 503 }) : stub(url, options);
+  expect((await payments.getOrderStatus("TM-20261210-ABCDE")).status).toBe("pending");
+  expect(calls.some((call) => call.path.endsWith("apply_midtrans_status"))).toBe(false);
+});
+test("already paid order is not downgraded by a status check", async () => {
+  storedOrder.status = "paid";
+  expect((await payments.getOrderStatus("TM-20261210-ABCDE")).status).toBe("paid");
+  expect(calls.some((call) => call.path.endsWith("/status"))).toBe(false);
 });

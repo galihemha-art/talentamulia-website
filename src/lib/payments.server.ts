@@ -213,13 +213,52 @@ export async function handleMidtransWebhook(request: Request): Promise<Response>
 }
 export async function getOrderStatus(orderId: string) {
   const client = await db();
-  const { data, error } = await client
+  let { data, error } = await client
     .from("orders")
     .select("status,amount,services(name)")
     .eq("order_id", orderId)
     .maybeSingle();
   if (error) throw new Error("Status pembayaran belum dapat dimuat.");
   if (!data) return null;
+  // Reconcile a pending order when delivery of the provider webhook is delayed.
+  if (data.status === "pending") {
+    const config = paymentConfig();
+    if (config.serverKey) {
+      try {
+        const response = await fetch(`${config.apiHost}/v2/${encodeURIComponent(orderId)}/status`, {
+          headers: { Authorization: `Basic ${btoa(config.serverKey + ":")}`, Accept: "application/json" },
+          signal: AbortSignal.timeout(15000),
+        });
+        if (response.ok) {
+          const confirmed = providerStatusSchema.parse(await response.json());
+          const amount = rupiahAmount(confirmed.gross_amount);
+          if (confirmed.order_id === orderId && amount === data.amount) {
+            const { error: updateError } = await client.rpc("apply_midtrans_status", {
+              p_order_id: orderId,
+              p_amount: amount,
+              p_status: mapMidtransStatus(confirmed.transaction_status, confirmed.fraud_status),
+              p_payment_type: confirmed.payment_type ?? "",
+              p_transaction_id: confirmed.transaction_id ?? "",
+              p_notification: {
+                source: "status_check",
+                order_id: confirmed.order_id,
+                transaction_status: confirmed.transaction_status,
+                gross_amount: confirmed.gross_amount,
+              },
+            });
+            if (!updateError) {
+              const refreshed = await client.from("orders")
+                .select("status,amount,services(name)").eq("order_id", orderId).maybeSingle();
+              if (!refreshed.error && refreshed.data) data = refreshed.data;
+            }
+          }
+        }
+      } catch {
+        // Provider failure is not evidence of failure or payment success.
+        console.warn("Midtrans order status verification unavailable");
+      }
+    }
+  }
   return {
     status: data.status,
     amount: data.amount,
