@@ -88,4 +88,5 @@
 - [x] Pulihkan ikatan konfigurasi Lovable Cloud sebelum publikasi.
 - [x] Kelima kartu Tarif dan checkout diuji di browser; 100 tes lulus; pemeriksaan keamanan dasar tanpa temuan.
 - [x] Publikasi Lovable selesai untuk commit cf618f4.
-- [ ] Domain talentamulia.co.id masih membuka Vercel (apex 308 ke www); versi baru belum tampil, server itu kekurangan SUPABASE_URL dan SUPABASE_PUBLISHABLE_KEY. Menunggu pilihan pemilik: arahkan domain ke Lovable atau perbarui Vercel.
+- [x] Pemilik memilih mengarahkan domain ke Lovable, bukan memperbarui Vercel. Pemeriksaan domain utama dan www mengonfirmasi DNS sesuai Lovable dan kepemilikan terverifikasi.
+- [ ] Penyelesaian domain utama dan www menunggu proses otomatis Lovable (status setting_up); setelah connected, periksa versi publik dan akses admin. Tidak ada perubahan DNS tambahan yang diperlukan berdasarkan pemeriksaan terakhir.
