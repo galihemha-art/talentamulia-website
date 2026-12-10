@@ -18,3 +18,7 @@
 - Route boundaries are shared with the root to keep resource 404s visually identical to unmatched-site 404s.
 - Per-page H1, title and description live in `src/lib/page-seo.ts` (heads wrap `withPageSeo`, H1s use `PageH1Text`); per-page hero images live in `src/lib/page-heroes.ts` — one central map keeps 54 pages unique and editable in one place.
 - Direct GA4 bootstraps in the TanStack root head (there is no index.html); explicit analytics consent gates loading/events, while Enhanced Measurement owns page views to avoid double counting. WhatsApp handoffs are clicks, never confirmed leads.
+
+- Payment RPCs live in payments.functions.ts, privileged helpers in payments.server.ts, and the external Midtrans webhook in /api/public/midtrans-webhook; this preserves Cloud privacy and webhook reachability on TanStack Start.
+- Payment prices and availability come from the private services table; browser callbacks never mark orders paid, and apply_midtrans_status locks each order to prevent concurrent status regression.
+- Midtrans client configuration comes from MIDTRANS_CLIENT_KEY through the checkout DTO (publishable provider key only), not a VITE-prefixed secret; both keys and mode therefore switch together at runtime.

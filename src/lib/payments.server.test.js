@@ -1,0 +1,166 @@
+import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from "bun:test";
+import { createServer } from "vite";
+import tsConfigPaths from "vite-tsconfig-paths";
+import { createHash } from "node:crypto";
+const originalFetch = globalThis.fetch;
+const variables = [
+  "MIDTRANS_SERVER_KEY",
+  "MIDTRANS_CLIENT_KEY",
+  "MIDTRANS_SIGNATURE_KEY",
+  "MIDTRANS_IS_PRODUCTION",
+  "SUPABASE_URL",
+  "SUPABASE_SERVICE_ROLE_KEY",
+];
+const saved = Object.fromEntries(variables.map((key) => [key, process.env[key]]));
+let vite, payments, calls, service;
+const json = (value) => Response.json(value);
+const key = "unit-test-fixture-not-a-provider-credential";
+const input = {
+  service_slug: "konsultasi-psikologi",
+  customer_name: "Uji",
+  customer_phone: "081234567890",
+  customer_email: "test@example.com",
+  time_pref: "Pagi",
+  session_mode: "zoom",
+  consent: true,
+};
+beforeAll(async () => {
+  vite = await createServer({
+    configFile: false,
+    server: { middlewareMode: true },
+    appType: "custom",
+    plugins: [tsConfigPaths({ projects: [`${process.cwd()}/tsconfig.json`] })],
+  });
+  payments = await vite.ssrLoadModule("/src/lib/payments.server.ts");
+});
+beforeEach(() => {
+  process.env["MIDTRANS_SERVER_KEY"] = key;
+  process.env["MIDTRANS_CLIENT_KEY"] = "unit-test-publishable-fixture";
+  delete process.env["MIDTRANS_SIGNATURE_KEY"];
+  process.env["MIDTRANS_IS_PRODUCTION"] = "false";
+  process.env["SUPABASE_URL"] = "https://database.example.com";
+  process.env["SUPABASE_SERVICE_ROLE_KEY"] = "unit-test-database-fixture";
+  calls = [];
+  service = {
+    slug: "konsultasi-psikologi",
+    name: "Konsultasi Psikologi",
+    category: "individu",
+    price: 300000,
+    active: true,
+    checkout_enabled: true,
+  };
+  globalThis.fetch = async (url, options = {}) => {
+    const path = new URL(typeof url === "string" ? url : url.url).pathname;
+    const body = options.body ? JSON.parse(options.body) : null;
+    calls.push({ path, body, method: options.method ?? "GET" });
+    if (path.endsWith("/services")) return json(service);
+    if (path.endsWith("/transactions")) return json({ token: "unit-test-snap-fixture" });
+    if (path.endsWith("/status"))
+      return json({
+        order_id: "TM-20261210-ABCDE",
+        gross_amount: "300000.00",
+        transaction_status: "settlement",
+        payment_type: "bank_transfer",
+        transaction_id: "test-transaction",
+      });
+    if (path.endsWith("/orders") && (options.method ?? "GET") === "GET")
+      return json({ amount: 300000 });
+    return new Response(null, { status: 204 });
+  };
+});
+afterEach(() => {
+  globalThis.fetch = originalFetch;
+  for (const key of variables) {
+    if (saved[key] === undefined) delete process.env[key];
+    else process.env[key] = saved[key];
+  }
+});
+afterAll(async () => {
+  await vite.close();
+});
+function notification(overrides = {}) {
+  const body = {
+    order_id: "TM-20261210-ABCDE",
+    status_code: "200",
+    gross_amount: "300000.00",
+    transaction_status: "pending",
+    ...overrides,
+  };
+  body.signature_key = createHash("sha512")
+    .update(body.order_id + body.status_code + body.gross_amount + key)
+    .digest("hex");
+  return new Request("https://app.example.com/api/public/midtrans-webhook", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+test("server ignores browser amount and uses service price for order and Midtrans", async () => {
+  await payments.createTransaction({ ...input, amount: 1 });
+  const snap = calls.find((call) => call.path.endsWith("/transactions"));
+  const order = calls.find((call) => call.path.endsWith("/orders") && call.method === "POST");
+  expect(snap.body.transaction_details.gross_amount).toBe(300000);
+  expect(order.body.amount).toBe(300000);
+  expect(snap.body.expiry).toEqual({ unit: "hours", duration: 24 });
+});
+test("inactive or checkout-disabled service cannot create an order", async () => {
+  service.active = false;
+  await expect(payments.createTransaction(input)).rejects.toThrow("tidak tersedia");
+  service.active = true;
+  service.checkout_enabled = false;
+  await expect(payments.createTransaction(input)).rejects.toThrow("tidak tersedia");
+  expect(calls.some((call) => call.method === "POST")).toBe(false);
+});
+test("server requires participant age for developmental assessment", async () => {
+  service.slug = "asesmen-tumbuh-kembang";
+  await expect(
+    payments.createTransaction({ ...input, service_slug: service.slug }),
+  ).rejects.toThrow("Usia/kelas");
+  expect(calls.some((call) => call.method === "POST")).toBe(false);
+});
+test("invalid signature returns 403 before provider or database access", async () => {
+  const request = notification();
+  const body = await request.json();
+  body.signature_key = "0".repeat(128);
+  const result = await payments.handleMidtransWebhook(
+    new Request(request.url, { method: "POST", body: JSON.stringify(body) }),
+  );
+  expect(result.status).toBe(403);
+  expect(calls.length).toBe(0);
+});
+test("webhook trusts confirmed Midtrans status, strips signature and updates atomically", async () => {
+  const result = await payments.handleMidtransWebhook(notification());
+  expect(result.status).toBe(200);
+  const rpc = calls.find((call) => call.path.endsWith("apply_midtrans_status"));
+  expect(rpc.body.p_status).toBe("paid");
+  expect(rpc.body.p_amount).toBe(300000);
+  expect(rpc.body.p_notification).not.toHaveProperty("signature_key");
+});
+test("notification amount mismatch is refused without updating an order", async () => {
+  const result = await payments.handleMidtransWebhook(notification({ gross_amount: "1.00" }));
+  expect(result.status).toBe(409);
+  expect(calls.some((call) => call.path.endsWith("apply_midtrans_status"))).toBe(false);
+});
+test("sandbox verifies with Server Key when a separate signature key is configured", async () => {
+  process.env["MIDTRANS_SIGNATURE_KEY"] = "separate-unit-test-fixture";
+  expect((await payments.handleMidtransWebhook(notification())).status).toBe(200);
+  process.env["MIDTRANS_IS_PRODUCTION"] = "true";
+  expect((await payments.handleMidtransWebhook(notification())).status).toBe(403);
+});
+
+test("public order status exposes only status, service name and amount", async () => {
+  globalThis.fetch = async () =>
+    json({
+      status: "pending",
+      amount: 300000,
+      services: { name: "Konsultasi Psikologi" },
+      customer_name: "Private",
+      customer_email: "private@example.com",
+      snap_token: "private-fixture",
+    });
+  const result = await payments.getOrderStatus("TM-20261210-ABCDE");
+  expect(result).toEqual({
+    status: "pending",
+    amount: 300000,
+    service_name: "Konsultasi Psikologi",
+  });
+});

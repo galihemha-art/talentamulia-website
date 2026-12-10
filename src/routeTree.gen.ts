@@ -25,6 +25,7 @@ import { Route as KonsultasiPsikologOnlineRouteImport } from './routes/konsultas
 import { Route as KontakRouteImport } from './routes/kontak'
 import { Route as LayananIndividuRouteImport } from './routes/layanan-individu'
 import { Route as PelatihanRouteImport } from './routes/pelatihan'
+import { Route as PenawaranRouteImport } from './routes/penawaran'
 import { Route as ProfessionalsRouteImport } from './routes/professionals'
 import { Route as ProgramRouteImport } from './routes/program'
 import { Route as PsikologAnakRouteImport } from './routes/psikolog-anak'
@@ -41,9 +42,12 @@ import { Route as TestimoniRouteImport } from './routes/testimoni'
 import { Route as TokohSentralRouteImport } from './routes/tokoh-sentral'
 import { Route as ArtikelIndexRouteImport } from './routes/artikel.index'
 import { Route as ArtikelSlugRouteImport } from './routes/artikel.$slug'
+import { Route as CheckoutSlugRouteImport } from './routes/checkout.$slug'
 import { Route as IndustriIndexRouteImport } from './routes/industri.index'
 import { Route as IndustriSlugRouteImport } from './routes/industri.$slug'
 import { Route as LayananSlugRouteImport } from './routes/layanan.$slug'
+import { Route as PembayaranGagalRouteImport } from './routes/pembayaran.gagal'
+import { Route as PembayaranSelesaiRouteImport } from './routes/pembayaran.selesai'
 import { Route as ProgramIndexRouteImport } from './routes/program.index'
 import { Route as ProgramMppRouteImport } from './routes/program.mpp'
 import { Route as TentangKamiIndexRouteImport } from './routes/tentang-kami.index'
@@ -131,6 +135,11 @@ const PelatihanRoute = PelatihanRouteImport.update({
   path: '/pelatihan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PenawaranRoute = PenawaranRouteImport.update({
+  id: '/penawaran',
+  path: '/penawaran',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfessionalsRoute = ProfessionalsRouteImport.update({
   id: '/professionals',
   path: '/professionals',
@@ -211,6 +220,11 @@ const ArtikelSlugRoute = ArtikelSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ArtikelRoute,
 } as any)
+const CheckoutSlugRoute = CheckoutSlugRouteImport.update({
+  id: '/checkout/$slug',
+  path: '/checkout/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndustriIndexRoute = IndustriIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -224,6 +238,16 @@ const IndustriSlugRoute = IndustriSlugRouteImport.update({
 const LayananSlugRoute = LayananSlugRouteImport.update({
   id: '/layanan/$slug',
   path: '/layanan/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PembayaranGagalRoute = PembayaranGagalRouteImport.update({
+  id: '/pembayaran/gagal',
+  path: '/pembayaran/gagal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PembayaranSelesaiRoute = PembayaranSelesaiRouteImport.update({
+  id: '/pembayaran/selesai',
+  path: '/pembayaran/selesai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramIndexRoute = ProgramIndexRouteImport.update({
@@ -270,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/kontak': typeof KontakRoute
   '/layanan-individu': typeof LayananIndividuRoute
   '/pelatihan': typeof PelatihanRoute
+  '/penawaran': typeof PenawaranRoute
   '/professionals': typeof ProfessionalsRoute
   '/program': typeof ProgramRouteWithChildren
   '/psikolog-anak': typeof PsikologAnakRoute
@@ -285,8 +310,11 @@ export interface FileRoutesByFullPath {
   '/testimoni': typeof TestimoniRoute
   '/tokoh-sentral': typeof TokohSentralRoute
   '/artikel/$slug': typeof ArtikelSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/industri/$slug': typeof IndustriSlugRoute
   '/layanan/$slug': typeof LayananSlugRoute
+  '/pembayaran/gagal': typeof PembayaranGagalRoute
+  '/pembayaran/selesai': typeof PembayaranSelesaiRoute
   '/program/mpp': typeof ProgramMppRoute
   '/tentang-kami/legalitas': typeof TentangKamiLegalitasRoute
   '/artikel/': typeof ArtikelIndexRoute
@@ -310,6 +338,7 @@ export interface FileRoutesByTo {
   '/kontak': typeof KontakRoute
   '/layanan-individu': typeof LayananIndividuRoute
   '/pelatihan': typeof PelatihanRoute
+  '/penawaran': typeof PenawaranRoute
   '/professionals': typeof ProfessionalsRoute
   '/psikolog-anak': typeof PsikologAnakRoute
   '/rekrut-tepat': typeof RekrutTepatRoute
@@ -323,8 +352,11 @@ export interface FileRoutesByTo {
   '/testimoni': typeof TestimoniRoute
   '/tokoh-sentral': typeof TokohSentralRoute
   '/artikel/$slug': typeof ArtikelSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/industri/$slug': typeof IndustriSlugRoute
   '/layanan/$slug': typeof LayananSlugRoute
+  '/pembayaran/gagal': typeof PembayaranGagalRoute
+  '/pembayaran/selesai': typeof PembayaranSelesaiRoute
   '/program/mpp': typeof ProgramMppRoute
   '/tentang-kami/legalitas': typeof TentangKamiLegalitasRoute
   '/artikel': typeof ArtikelIndexRoute
@@ -351,6 +383,7 @@ export interface FileRoutesById {
   '/kontak': typeof KontakRoute
   '/layanan-individu': typeof LayananIndividuRoute
   '/pelatihan': typeof PelatihanRoute
+  '/penawaran': typeof PenawaranRoute
   '/professionals': typeof ProfessionalsRoute
   '/program': typeof ProgramRouteWithChildren
   '/psikolog-anak': typeof PsikologAnakRoute
@@ -366,8 +399,11 @@ export interface FileRoutesById {
   '/testimoni': typeof TestimoniRoute
   '/tokoh-sentral': typeof TokohSentralRoute
   '/artikel/$slug': typeof ArtikelSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/industri/$slug': typeof IndustriSlugRoute
   '/layanan/$slug': typeof LayananSlugRoute
+  '/pembayaran/gagal': typeof PembayaranGagalRoute
+  '/pembayaran/selesai': typeof PembayaranSelesaiRoute
   '/program/mpp': typeof ProgramMppRoute
   '/tentang-kami/legalitas': typeof TentangKamiLegalitasRoute
   '/artikel/': typeof ArtikelIndexRoute
@@ -395,6 +431,7 @@ export interface FileRouteTypes {
     | '/kontak'
     | '/layanan-individu'
     | '/pelatihan'
+    | '/penawaran'
     | '/professionals'
     | '/program'
     | '/psikolog-anak'
@@ -410,8 +447,11 @@ export interface FileRouteTypes {
     | '/testimoni'
     | '/tokoh-sentral'
     | '/artikel/$slug'
+    | '/checkout/$slug'
     | '/industri/$slug'
     | '/layanan/$slug'
+    | '/pembayaran/gagal'
+    | '/pembayaran/selesai'
     | '/program/mpp'
     | '/tentang-kami/legalitas'
     | '/artikel/'
@@ -435,6 +475,7 @@ export interface FileRouteTypes {
     | '/kontak'
     | '/layanan-individu'
     | '/pelatihan'
+    | '/penawaran'
     | '/professionals'
     | '/psikolog-anak'
     | '/rekrut-tepat'
@@ -448,8 +489,11 @@ export interface FileRouteTypes {
     | '/testimoni'
     | '/tokoh-sentral'
     | '/artikel/$slug'
+    | '/checkout/$slug'
     | '/industri/$slug'
     | '/layanan/$slug'
+    | '/pembayaran/gagal'
+    | '/pembayaran/selesai'
     | '/program/mpp'
     | '/tentang-kami/legalitas'
     | '/artikel'
@@ -475,6 +519,7 @@ export interface FileRouteTypes {
     | '/kontak'
     | '/layanan-individu'
     | '/pelatihan'
+    | '/penawaran'
     | '/professionals'
     | '/program'
     | '/psikolog-anak'
@@ -490,8 +535,11 @@ export interface FileRouteTypes {
     | '/testimoni'
     | '/tokoh-sentral'
     | '/artikel/$slug'
+    | '/checkout/$slug'
     | '/industri/$slug'
     | '/layanan/$slug'
+    | '/pembayaran/gagal'
+    | '/pembayaran/selesai'
     | '/program/mpp'
     | '/tentang-kami/legalitas'
     | '/artikel/'
@@ -518,6 +566,7 @@ export interface RootRouteChildren {
   KontakRoute: typeof KontakRoute
   LayananIndividuRoute: typeof LayananIndividuRoute
   PelatihanRoute: typeof PelatihanRoute
+  PenawaranRoute: typeof PenawaranRoute
   ProfessionalsRoute: typeof ProfessionalsRoute
   ProgramRoute: typeof ProgramRouteWithChildren
   PsikologAnakRoute: typeof PsikologAnakRoute
@@ -532,7 +581,10 @@ export interface RootRouteChildren {
   TesMinatBakatRoute: typeof TesMinatBakatRoute
   TestimoniRoute: typeof TestimoniRoute
   TokohSentralRoute: typeof TokohSentralRoute
+  CheckoutSlugRoute: typeof CheckoutSlugRoute
   LayananSlugRoute: typeof LayananSlugRoute
+  PembayaranGagalRoute: typeof PembayaranGagalRoute
+  PembayaranSelesaiRoute: typeof PembayaranSelesaiRoute
   ApiPublicMidtransWebhookRoute: typeof ApiPublicMidtransWebhookRoute
 }
 
@@ -650,6 +702,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PelatihanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/penawaran': {
+      id: '/penawaran'
+      path: '/penawaran'
+      fullPath: '/penawaran'
+      preLoaderRoute: typeof PenawaranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/professionals': {
       id: '/professionals'
       path: '/professionals'
@@ -762,6 +821,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtikelSlugRouteImport
       parentRoute: typeof ArtikelRoute
     }
+    '/checkout/$slug': {
+      id: '/checkout/$slug'
+      path: '/checkout/$slug'
+      fullPath: '/checkout/$slug'
+      preLoaderRoute: typeof CheckoutSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industri/': {
       id: '/industri/'
       path: '/'
@@ -781,6 +847,20 @@ declare module '@tanstack/react-router' {
       path: '/layanan/$slug'
       fullPath: '/layanan/$slug'
       preLoaderRoute: typeof LayananSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pembayaran/gagal': {
+      id: '/pembayaran/gagal'
+      path: '/pembayaran/gagal'
+      fullPath: '/pembayaran/gagal'
+      preLoaderRoute: typeof PembayaranGagalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pembayaran/selesai': {
+      id: '/pembayaran/selesai'
+      path: '/pembayaran/selesai'
+      fullPath: '/pembayaran/selesai'
+      preLoaderRoute: typeof PembayaranSelesaiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/program/': {
@@ -892,6 +972,7 @@ const rootRouteChildren: RootRouteChildren = {
   KontakRoute: KontakRoute,
   LayananIndividuRoute: LayananIndividuRoute,
   PelatihanRoute: PelatihanRoute,
+  PenawaranRoute: PenawaranRoute,
   ProfessionalsRoute: ProfessionalsRoute,
   ProgramRoute: ProgramRouteWithChildren,
   PsikologAnakRoute: PsikologAnakRoute,
@@ -906,7 +987,10 @@ const rootRouteChildren: RootRouteChildren = {
   TesMinatBakatRoute: TesMinatBakatRoute,
   TestimoniRoute: TestimoniRoute,
   TokohSentralRoute: TokohSentralRoute,
+  CheckoutSlugRoute: CheckoutSlugRoute,
   LayananSlugRoute: LayananSlugRoute,
+  PembayaranGagalRoute: PembayaranGagalRoute,
+  PembayaranSelesaiRoute: PembayaranSelesaiRoute,
   ApiPublicMidtransWebhookRoute: ApiPublicMidtransWebhookRoute,
 }
 export const routeTree = rootRouteImport

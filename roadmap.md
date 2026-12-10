@@ -64,14 +64,14 @@
 
 ## Halaman Tarif dan Kebijakan
 - [x] Data lima layanan dan harga korporat, hero, tabs, alur, FAQ, tombol WhatsApp, metadata, sitemap, dan menu Tarif desktop/mobile.
-- [ ] Tombol checkout dan penawaran: sementara dinonaktifkan sampai pemilik memilih perilaku; jangan buat backend atau checkout.
-- [ ] /kebijakan-layanan: route noindex dan placeholder sudah ada; isi final menunggu teks pemilik yang tidak ada dalam lampiran.
-- [ ] /kebijakan-privasi: halaman sudah ada; pemilik diminta memastikan apakah ada teks pengganti yang tidak ikut terlampir.
+- [x] Tombol checkout dan penawaran mengikuti permintaan terbaru: halaman pembayaran dan formulir penawaran.
+- [x] /kebijakan-layanan: teks final dari lampiran pemilik.
+- [x] /kebijakan-privasi: teks final dari lampiran pemilik.
 - [x] 41 tes lulus; seluruh harga diuji, semua rute 200, desktop/mobile, tabs, anchor, FAQ, WhatsApp, metadata dan sitemap diverifikasi; tanpa error browser/resource; belum publish.
 
 ## Pembayaran Midtrans — scope ketat, tanpa publish
-- [ ] Tabel layanan, pesanan, penawaran privat dan harga dari server.
-- [ ] Checkout, Snap, webhook tervalidasi dan status pembayaran minimal.
-- [ ] Form penawaran tersimpan tanpa notifikasi otomatis atau dashboard admin.
-- [ ] Uji aturan, formulir desktop/ponsel dan akses data privat.
-- [ ] Uji transaksi Midtrans menunggu kunci Sandbox dan konfigurasi webhook oleh pemilik.
+- [x] Tabel layanan, pesanan, penawaran privat dan harga dari server.
+- [x] Checkout, pemuatan Snap, webhook tervalidasi dan status pembayaran minimal; tes server memakai penyedia tiruan.
+- [x] Form penawaran tersimpan dan dikonfirmasi di Cloud, tanpa notifikasi otomatis atau dashboard admin.
+- [x] 81 tes lulus; formulir desktop/ponsel, harga, usia wajib, status pesanan dan akses privat diperiksa.
+- [ ] Uji transaksi dan notifikasi Midtrans sebenarnya: permintaan transaksi Sandbox ditolak HTTP 401; menunggu konfirmasi/penggantian pasangan kunci yang sesuai dan konfigurasi webhook setelah publikasi disetujui.
