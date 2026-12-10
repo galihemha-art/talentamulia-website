@@ -18,3 +18,11 @@ Buka Cloud melalui More → Database. `quote_requests` menyimpan penawaran; `ord
 ## Keamanan dan status
 
 Harga transaksi diambil dari `services`, bukan formulir. Webhook memeriksa SHA-512, meminta ulang status ke Midtrans, mencocokkan nomor dan jumlah, lalu mengunci pesanan saat memperbarui status. Hasil onSuccess Snap tidak menjadi bukti pembayaran. Status publik hanya berisi status, nama layanan, dan jumlah; tidak ada nama pelanggan, kontak, atau token. Signature dihapus sebelum menyimpan notifikasi, agar nilai turunan kunci tidak disimpan. Halaman transaksi tidak diindeks. Formulir dinonaktifkan sebelum siap di browser dan memakai POST agar data pribadi tidak masuk URL.
+
+## Pemeriksaan aman setelah publikasi
+
+Jalankan `python3 scripts/check-midtrans-sandbox.py` dari lingkungan aman yang sudah memiliki `MIDTRANS_SERVER_KEY` dan `MIDTRANS_IS_PRODUCTION=false`. Jangan tempel kunci di chat atau argumen perintah. Tujuan bawaan adalah alamat publik `https://talenta-mulia-hub.lovable.app`; skrip tidak mengikuti pengalihan.
+
+Pemeriksaan mengirim dua pesan ke webhook yang sama: tanda tangan salah harus ditolak 403; pesan diagnostik bertanda tangan benar harus diterima 200. Pesan khusus memakai nomor `TM-00000000-PROBE`, jumlah nol, dan `?sandbox_check=1`. Pemeriksaan tidak membuat transaksi, tidak menghubungi API transaksi Midtrans, tidak membaca/menulis pesanan, tidak mengirim notifikasi ke pelanggan, dan ditolak dalam mode Production.
+
+Hasil lulus membuktikan keterjangkauan webhook dan verifikasi tanda tangan, **bukan** bahwa Midtrans telah mengirim notifikasi atau pembayaran selesai. Untuk bukti pengiriman sesungguhnya tanpa pembayaran nyata, gunakan transaksi Sandbox yang sudah ada dan kirim ulang notifikasinya dari Midtrans bila tersedia. Pastikan hasil pengiriman HTTP 200 di Midtrans dan log situs `Midtrans verified notification applied` dengan mode `sandbox`. Log diagnostik memakai nama berbeda dan tidak dihitung sebagai notifikasi pembayaran. Pemeriksaan ujung-ke-ujung menunggu publikasi dan notifikasi Sandbox tersebut; jangan buat transaksi Production.

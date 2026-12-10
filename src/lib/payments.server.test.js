@@ -164,3 +164,38 @@ test("public order status exposes only status, service name and amount", async (
     service_name: "Konsultasi Psikologi",
   });
 });
+
+function diagnostic(overrides = {}) {
+  const request = notification({ order_id: "TM-00000000-PROBE", gross_amount: "0.00", ...overrides });
+  return new Request(request.url + "?sandbox_check=1", request);
+}
+test("signed sandbox diagnostic acknowledges delivery without provider or database access", async () => {
+  const response = await payments.handleMidtransWebhook(diagnostic());
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({
+    ok: true, mode: "sandbox", diagnostic: true, payment_updated: false,
+  });
+  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(calls).toEqual([]);
+});
+test("diagnostic cannot bypass signature verification", async () => {
+  const request = diagnostic();
+  const body = await request.json();
+  body.signature_key = "0".repeat(128);
+  const response = await payments.handleMidtransWebhook(
+    new Request(request.url, { method: "POST", body: JSON.stringify(body) }),
+  );
+  expect(response.status).toBe(403);
+  expect(calls).toEqual([]);
+});
+test("diagnostic is disabled in production", async () => {
+  process.env["MIDTRANS_IS_PRODUCTION"] = "true";
+  expect((await payments.handleMidtransWebhook(diagnostic())).status).toBe(403);
+  expect(calls).toEqual([]);
+});
+test("diagnostic refuses real order IDs and nonzero amounts without touching orders", async () => {
+  expect((await payments.handleMidtransWebhook(diagnostic({ order_id: "TM-20261210-ABCDE" }))).status).toBe(400);
+  expect((await payments.handleMidtransWebhook(diagnostic({ gross_amount: "1.00" }))).status).toBe(400);
+  expect((await payments.handleMidtransWebhook(diagnostic({ status_code: "201" }))).status).toBe(400);
+  expect(calls).toEqual([]);
+});

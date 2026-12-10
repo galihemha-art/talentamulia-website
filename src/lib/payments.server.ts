@@ -150,6 +150,20 @@ export async function handleMidtransWebhook(request: Request): Promise<Response>
     signatureMatches(config.signatureKey || config.serverKey) ||
     (!config.production && Boolean(config.signatureKey) && signatureMatches(config.serverKey));
   if (!valid) return new Response("Invalid signature", { status: 403 });
+  // A signed, reserved diagnostic message exercises delivery without touching orders.
+  if (new URL(request.url).searchParams.get("sandbox_check") === "1") {
+    if (config.production) return new Response("Sandbox check disabled", { status: 403 });
+    if (
+      data.order_id !== "TM-00000000-PROBE" ||
+      data.status_code !== "200" ||
+      data.gross_amount !== "0.00"
+    ) return new Response("Invalid sandbox check", { status: 400 });
+    console.info("Midtrans sandbox webhook diagnostic accepted (no transaction)");
+    return Response.json(
+      { ok: true, mode: "sandbox", diagnostic: true, payment_updated: false },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  }
   try {
     const response = await fetch(
       `${config.apiHost}/v2/${encodeURIComponent(data.order_id)}/status`,
@@ -189,6 +203,9 @@ export async function handleMidtransWebhook(request: Request): Promise<Response>
       p_notification: JSON.parse(JSON.stringify(notification)),
     });
     if (error) return new Response("Update unavailable", { status: 503 });
+    console.info("Midtrans verified notification applied", {
+      mode: config.production ? "production" : "sandbox",
+    });
     return Response.json({ ok: true });
   } catch {
     return new Response("Verification unavailable", { status: 502 });

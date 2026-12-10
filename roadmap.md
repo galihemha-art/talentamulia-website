@@ -75,3 +75,5 @@
 - [x] Form penawaran tersimpan dan dikonfirmasi di Cloud, tanpa notifikasi otomatis atau dashboard admin.
 - [x] 81 tes lulus; formulir desktop/ponsel, harga, usia wajib, status pesanan dan akses privat diperiksa.
 - [ ] Uji transaksi dan notifikasi Midtrans sebenarnya: pemilik mengonfirmasi dan memperbarui kunci Sandbox; autentikasi berhasil (HTTP 200, transaksi pemeriksaan tidak ditemukan). Uji pembayaran penuh dan notifikasi masih menunggu konfigurasi webhook setelah publikasi disetujui.
+- [x] Pemeriksaan aman webhook: diagnostik bertanda tangan dan skrip tersedia; 12 tes server serta pemeriksaan HTTP lokal lulus tanpa membuat atau mengubah pesanan.
+- [ ] Jalankan skrip pada situs publik setelah publikasi disetujui; verifikasi pengiriman nyata dari Midtrans dengan notifikasi transaksi Sandbox terpisah, bukan hasil diagnostik.
