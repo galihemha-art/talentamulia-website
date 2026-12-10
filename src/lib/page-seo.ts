@@ -275,6 +275,16 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     title: "Kontak & Buat Janji Konsultasi di Sidoarjo | Talenta Mulia",
     description: "Hubungi Talenta Mulia lewat WhatsApp, email, atau formulir untuk membuat janji konsultasi individu maupun diskusi kebutuhan perusahaan di Sidoarjo dan online.",
   },
+  "/tarif": {
+    h1: "Tarif Layanan Psikologi Talenta Mulia",
+    title: "Tarif Layanan Psikologi | Talenta Mulia Sidoarjo",
+    description: "Lihat tarif konsultasi psikologi, asesmen tumbuh kembang, tes IQ, minat bakat, dan psikotes karyawan Talenta Mulia di Sidoarjo.",
+  },
+  "/kebijakan-layanan": {
+    h1: "Kebijakan Layanan Talenta Mulia",
+    title: "Kebijakan Layanan | PT Talenta Mulia Indonesia",
+    description: "Kebijakan pemesanan, pembayaran, penjadwalan, dan pelaksanaan layanan PT Talenta Mulia Indonesia.",
+  },
   "/kebijakan-privasi": {
     h1: "Kebijakan Privasi Talenta Mulia",
     title: "Kebijakan Privasi | PT Talenta Mulia Indonesia",

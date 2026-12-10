@@ -61,3 +61,10 @@
 ## SSR artikel saat WordPress tidak tersedia
 - [x] /artikel/:slug mengembalikan 503, Retry-After: 120 dan Cache-Control: no-store saat CMS gagal atau circuit breaker terbuka; artikel valid 200, slug kosong 404, redirect 301 tetap.
 - [x] Uji entry SSR src/server.ts dengan fetch WordPress tiruan dan reset breaker antar-tes; 4 tes SSR dan 32 tes keseluruhan lulus.
+
+## Halaman Tarif dan Kebijakan
+- [x] Data lima layanan dan harga korporat, hero, tabs, alur, FAQ, tombol WhatsApp, metadata, sitemap, dan menu Tarif desktop/mobile.
+- [ ] Tombol checkout dan penawaran: sementara dinonaktifkan sampai pemilik memilih perilaku; jangan buat backend atau checkout.
+- [ ] /kebijakan-layanan: route noindex dan placeholder sudah ada; isi final menunggu teks pemilik yang tidak ada dalam lampiran.
+- [ ] /kebijakan-privasi: halaman sudah ada; pemilik diminta memastikan apakah ada teks pengganti yang tidak ikut terlampir.
+- [x] 41 tes lulus; seluruh harga diuji, semua rute 200, desktop/mobile, tabs, anchor, FAQ, WhatsApp, metadata dan sitemap diverifikasi; tanpa error browser/resource; belum publish.

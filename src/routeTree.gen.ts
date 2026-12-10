@@ -15,6 +15,7 @@ import { Route as AyahHadirRouteImport } from './routes/ayah-hadir'
 import { Route as DetoxGadgetRouteImport } from './routes/detox-gadget'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as IndustriRouteImport } from './routes/industri'
+import { Route as KebijakanLayananRouteImport } from './routes/kebijakan-layanan'
 import { Route as KebijakanPrivasiRouteImport } from './routes/kebijakan-privasi'
 import { Route as KesehatanRouteImport } from './routes/kesehatan'
 import { Route as KonselingBurnoutRouteImport } from './routes/konseling-burnout'
@@ -33,6 +34,7 @@ import { Route as SiapSdRouteImport } from './routes/siap-sd'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolusiKorporatRouteImport } from './routes/solusi-korporat'
 import { Route as SyaratKetentuanRouteImport } from './routes/syarat-ketentuan'
+import { Route as TarifRouteImport } from './routes/tarif'
 import { Route as TentangKamiRouteImport } from './routes/tentang-kami'
 import { Route as TesMinatBakatRouteImport } from './routes/tes-minat-bakat'
 import { Route as TestimoniRouteImport } from './routes/testimoni'
@@ -75,6 +77,11 @@ const FaqRoute = FaqRouteImport.update({
 const IndustriRoute = IndustriRouteImport.update({
   id: '/industri',
   path: '/industri',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KebijakanLayananRoute = KebijakanLayananRouteImport.update({
+  id: '/kebijakan-layanan',
+  path: '/kebijakan-layanan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KebijakanPrivasiRoute = KebijakanPrivasiRouteImport.update({
@@ -168,6 +175,11 @@ const SyaratKetentuanRoute = SyaratKetentuanRouteImport.update({
   path: '/syarat-ketentuan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TarifRoute = TarifRouteImport.update({
+  id: '/tarif',
+  path: '/tarif',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TentangKamiRoute = TentangKamiRouteImport.update({
   id: '/tentang-kami',
   path: '/tentang-kami',
@@ -241,6 +253,7 @@ export interface FileRoutesByFullPath {
   '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
   '/industri': typeof IndustriRouteWithChildren
+  '/kebijakan-layanan': typeof KebijakanLayananRoute
   '/kebijakan-privasi': typeof KebijakanPrivasiRoute
   '/kesehatan': typeof KesehatanRoute
   '/konseling-burnout': typeof KonselingBurnoutRoute
@@ -259,6 +272,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solusi-korporat': typeof SolusiKorporatRoute
   '/syarat-ketentuan': typeof SyaratKetentuanRoute
+  '/tarif': typeof TarifRoute
   '/tentang-kami': typeof TentangKamiRouteWithChildren
   '/tes-minat-bakat': typeof TesMinatBakatRoute
   '/testimoni': typeof TestimoniRoute
@@ -278,6 +292,7 @@ export interface FileRoutesByTo {
   '/ayah-hadir': typeof AyahHadirRoute
   '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
+  '/kebijakan-layanan': typeof KebijakanLayananRoute
   '/kebijakan-privasi': typeof KebijakanPrivasiRoute
   '/kesehatan': typeof KesehatanRoute
   '/konseling-burnout': typeof KonselingBurnoutRoute
@@ -295,6 +310,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solusi-korporat': typeof SolusiKorporatRoute
   '/syarat-ketentuan': typeof SyaratKetentuanRoute
+  '/tarif': typeof TarifRoute
   '/tes-minat-bakat': typeof TesMinatBakatRoute
   '/testimoni': typeof TestimoniRoute
   '/tokoh-sentral': typeof TokohSentralRoute
@@ -316,6 +332,7 @@ export interface FileRoutesById {
   '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
   '/industri': typeof IndustriRouteWithChildren
+  '/kebijakan-layanan': typeof KebijakanLayananRoute
   '/kebijakan-privasi': typeof KebijakanPrivasiRoute
   '/kesehatan': typeof KesehatanRoute
   '/konseling-burnout': typeof KonselingBurnoutRoute
@@ -334,6 +351,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solusi-korporat': typeof SolusiKorporatRoute
   '/syarat-ketentuan': typeof SyaratKetentuanRoute
+  '/tarif': typeof TarifRoute
   '/tentang-kami': typeof TentangKamiRouteWithChildren
   '/tes-minat-bakat': typeof TesMinatBakatRoute
   '/testimoni': typeof TestimoniRoute
@@ -357,6 +375,7 @@ export interface FileRouteTypes {
     | '/detox-gadget'
     | '/faq'
     | '/industri'
+    | '/kebijakan-layanan'
     | '/kebijakan-privasi'
     | '/kesehatan'
     | '/konseling-burnout'
@@ -375,6 +394,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solusi-korporat'
     | '/syarat-ketentuan'
+    | '/tarif'
     | '/tentang-kami'
     | '/tes-minat-bakat'
     | '/testimoni'
@@ -394,6 +414,7 @@ export interface FileRouteTypes {
     | '/ayah-hadir'
     | '/detox-gadget'
     | '/faq'
+    | '/kebijakan-layanan'
     | '/kebijakan-privasi'
     | '/kesehatan'
     | '/konseling-burnout'
@@ -411,6 +432,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solusi-korporat'
     | '/syarat-ketentuan'
+    | '/tarif'
     | '/tes-minat-bakat'
     | '/testimoni'
     | '/tokoh-sentral'
@@ -431,6 +453,7 @@ export interface FileRouteTypes {
     | '/detox-gadget'
     | '/faq'
     | '/industri'
+    | '/kebijakan-layanan'
     | '/kebijakan-privasi'
     | '/kesehatan'
     | '/konseling-burnout'
@@ -449,6 +472,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/solusi-korporat'
     | '/syarat-ketentuan'
+    | '/tarif'
     | '/tentang-kami'
     | '/tes-minat-bakat'
     | '/testimoni'
@@ -471,6 +495,7 @@ export interface RootRouteChildren {
   DetoxGadgetRoute: typeof DetoxGadgetRoute
   FaqRoute: typeof FaqRoute
   IndustriRoute: typeof IndustriRouteWithChildren
+  KebijakanLayananRoute: typeof KebijakanLayananRoute
   KebijakanPrivasiRoute: typeof KebijakanPrivasiRoute
   KesehatanRoute: typeof KesehatanRoute
   KonselingBurnoutRoute: typeof KonselingBurnoutRoute
@@ -489,6 +514,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SolusiKorporatRoute: typeof SolusiKorporatRoute
   SyaratKetentuanRoute: typeof SyaratKetentuanRoute
+  TarifRoute: typeof TarifRoute
   TentangKamiRoute: typeof TentangKamiRouteWithChildren
   TesMinatBakatRoute: typeof TesMinatBakatRoute
   TestimoniRoute: typeof TestimoniRoute
@@ -538,6 +564,13 @@ declare module '@tanstack/react-router' {
       path: '/industri'
       fullPath: '/industri'
       preLoaderRoute: typeof IndustriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kebijakan-layanan': {
+      id: '/kebijakan-layanan'
+      path: '/kebijakan-layanan'
+      fullPath: '/kebijakan-layanan'
+      preLoaderRoute: typeof KebijakanLayananRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kebijakan-privasi': {
@@ -664,6 +697,13 @@ declare module '@tanstack/react-router' {
       path: '/syarat-ketentuan'
       fullPath: '/syarat-ketentuan'
       preLoaderRoute: typeof SyaratKetentuanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tarif': {
+      id: '/tarif'
+      path: '/tarif'
+      fullPath: '/tarif'
+      preLoaderRoute: typeof TarifRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tentang-kami': {
@@ -821,6 +861,7 @@ const rootRouteChildren: RootRouteChildren = {
   DetoxGadgetRoute: DetoxGadgetRoute,
   FaqRoute: FaqRoute,
   IndustriRoute: IndustriRouteWithChildren,
+  KebijakanLayananRoute: KebijakanLayananRoute,
   KebijakanPrivasiRoute: KebijakanPrivasiRoute,
   KesehatanRoute: KesehatanRoute,
   KonselingBurnoutRoute: KonselingBurnoutRoute,
@@ -839,6 +880,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SolusiKorporatRoute: SolusiKorporatRoute,
   SyaratKetentuanRoute: SyaratKetentuanRoute,
+  TarifRoute: TarifRoute,
   TentangKamiRoute: TentangKamiRouteWithChildren,
   TesMinatBakatRoute: TesMinatBakatRoute,
   TestimoniRoute: TestimoniRoute,

@@ -100,6 +100,7 @@ const SIMPLE: Item[] = [
   { label: "Beranda", to: "/" },
   { label: "Kesehatan", to: "/kesehatan" },
   { label: "Pelatihan", to: "/pelatihan" },
+  { label: "Tarif", to: "/tarif" },
   { label: "Artikel", to: "/artikel" },
   { label: "FAQ", to: "/faq" },
   { label: "Kontak", to: "/kontak" },
