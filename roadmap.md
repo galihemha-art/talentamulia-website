@@ -106,6 +106,6 @@
 - [ ] Terbitkan /jadwal-konsultasi (menunggu persetujuan pemilik).
 - [x] Riset pesaing; saluran Google Search; akun Google Ads "Talenta Mulia" dibuat; kata kunci & halaman tujuan /jadwal-konsultasi disetujui.
 - [x] Teks iklan disetujui pemilik.
-- [ ] Terbitkan situs (menunggu persetujuan pemilik), lalu uji formulir di situs publik.
+- [x] Situs diterbitkan 11 Des 2026; formulir + pencatatan iklan diuji di situs publik.
 - [x] Pengukuran: konversi "formulir jadwal terkirim" di Google Ads + tag di situs dengan izin iklan terpisah (diuji di preview; perlu terbit).
 - [ ] Kesiapan & pembuatan kampanye Search (status jeda sampai disetujui).
