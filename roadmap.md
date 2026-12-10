@@ -87,4 +87,5 @@
 - [x] Tarif dan checkout memakai pesan WhatsApp yang sama selama mode bukan Production.
 - [x] Pulihkan ikatan konfigurasi Lovable Cloud sebelum publikasi.
 - [x] Kelima kartu Tarif dan checkout diuji di browser; 100 tes lulus; pemeriksaan keamanan dasar tanpa temuan.
-- [ ] Publikasikan dan periksa situs publik serta konfigurasi login.
+- [x] Publikasi Lovable selesai untuk commit cf618f4.
+- [ ] Domain talentamulia.co.id masih membuka Vercel (apex 308 ke www); versi baru belum tampil, server itu kekurangan SUPABASE_URL dan SUPABASE_PUBLISHABLE_KEY. Menunggu pilihan pemilik: arahkan domain ke Lovable atau perbarui Vercel.
