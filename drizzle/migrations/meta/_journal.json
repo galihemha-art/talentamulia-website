@@ -8,6 +8,13 @@
       "when": 1796888913515,
       "tag": "0000_payment_services_orders_quotes",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796895689108,
+      "tag": "0001_paid_email_claim",
+      "breakpoints": true
     }
   ]
 }

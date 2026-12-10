@@ -203,6 +203,9 @@ export async function handleMidtransWebhook(request: Request): Promise<Response>
       p_notification: JSON.parse(JSON.stringify(notification)),
     });
     if (error) return new Response("Update unavailable", { status: 503 });
+    // Email failures are logged inside and never change the response to Midtrans.
+    const { notifyOrderPaidOnce } = await import("./notify.server");
+    await notifyOrderPaidOnce(data.order_id);
     console.info("Midtrans verified notification applied", {
       mode: config.production ? "production" : "sandbox",
     });
@@ -268,10 +271,11 @@ export async function getOrderStatus(orderId: string) {
 export async function submitQuote(input: z.infer<typeof quoteSchema>) {
   const { consent: _consent, target_date, ...data } = quoteSchema.parse(input);
   const client = await db();
-  const { error } = await client
-    .from("quote_requests")
-    .insert({ ...data, target_date: target_date || null });
+  const row = { ...data, target_date: target_date || null };
+  const { error } = await client.from("quote_requests").insert(row);
   if (error)
     throw new Error("Permintaan belum tersimpan. Coba lagi atau hubungi kami via WhatsApp.");
+  const { notifyQuote } = await import("./notify.server");
+  await notifyQuote({ ...row, pic_title: row.pic_title ?? null, notes: row.notes ?? null });
   return { ok: true };
 }

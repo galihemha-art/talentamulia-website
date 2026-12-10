@@ -25,7 +25,7 @@ export function PaymentResult({ orderId }: { orderId: string }) {
         : !data
           ? "Pesanan tidak ditemukan. Periksa nomor pesanan atau hubungi kami."
           : paid
-            ? `Pembayaran Anda telah kami terima. Nomor pesanan: ${orderId}. Admin akan menghubungi Anda via WhatsApp untuk jadwal sesi.`
+            ? "Pembayaran Anda telah kami terima. Admin akan menghubungi Anda via WhatsApp untuk jadwal sesi."
             : data.status === "pending"
               ? "Menunggu konfirmasi pembayaran dari Midtrans. Jika sudah membayar, klik Periksa status kembali; jangan melakukan pembayaran ulang."
               : data.status === "refunded"
@@ -35,14 +35,12 @@ export function PaymentResult({ orderId }: { orderId: string }) {
     <main className="mx-auto max-w-2xl px-5 py-16 md:py-24">
       <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-soft md:p-10">
         <h1 className="text-3xl font-bold text-primary">{title}</h1>
+        {valid && (
+          <p className="mt-3 break-all font-bold text-primary">Nomor pesanan: {orderId}</p>
+        )}
         <p role="status" className="mt-5 leading-relaxed text-muted-foreground">
           {message}
         </p>
-        {valid && (
-          <p className="mt-5 break-all text-sm font-semibold text-primary">
-            Nomor pesanan: {orderId}
-          </p>
-        )}
         {data && (
           <div className="mt-6 rounded-xl bg-secondary/50 p-5">
             <p className="font-semibold text-primary">{data.service_name}</p>

@@ -26,6 +26,7 @@ export type Database = {
           note: string | null
           order_id: string
           paid_at: string | null
+          paid_email_sent_at: string | null
           participant_age: string | null
           participant_name: string | null
           payment_type: string | null
@@ -50,6 +51,7 @@ export type Database = {
           note?: string | null
           order_id: string
           paid_at?: string | null
+          paid_email_sent_at?: string | null
           participant_age?: string | null
           participant_name?: string | null
           payment_type?: string | null
@@ -73,6 +75,7 @@ export type Database = {
           note?: string | null
           order_id?: string
           paid_at?: string | null
+          paid_email_sent_at?: string | null
           participant_age?: string | null
           participant_name?: string | null
           payment_type?: string | null

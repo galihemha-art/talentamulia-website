@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ArtikelRouteImport } from './routes/artikel'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AyahHadirRouteImport } from './routes/ayah-hadir'
 import { Route as DetoxGadgetRouteImport } from './routes/detox-gadget'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -52,6 +54,7 @@ import { Route as ProgramIndexRouteImport } from './routes/program.index'
 import { Route as ProgramMppRouteImport } from './routes/program.mpp'
 import { Route as TentangKamiIndexRouteImport } from './routes/tentang-kami.index'
 import { Route as TentangKamiLegalitasRouteImport } from './routes/tentang-kami.legalitas'
+import { Route as AuthenticatedAdminPesananRouteImport } from './routes/_authenticated/admin.pesanan'
 import { Route as ApiPublicMidtransWebhookRouteImport } from './routes/api/public/midtrans-webhook'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,9 +62,18 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArtikelRoute = ArtikelRouteImport.update({
   id: '/artikel',
   path: '/artikel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AyahHadirRoute = AyahHadirRouteImport.update({
@@ -270,6 +282,12 @@ const TentangKamiLegalitasRoute = TentangKamiLegalitasRouteImport.update({
   path: '/legalitas',
   getParentRoute: () => TentangKamiRoute,
 } as any)
+const AuthenticatedAdminPesananRoute =
+  AuthenticatedAdminPesananRouteImport.update({
+    id: '/admin/pesanan',
+    path: '/admin/pesanan',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicMidtransWebhookRoute =
   ApiPublicMidtransWebhookRouteImport.update({
     id: '/api/public/midtrans-webhook',
@@ -280,6 +298,7 @@ const ApiPublicMidtransWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/artikel': typeof ArtikelRouteWithChildren
+  '/auth': typeof AuthRoute
   '/ayah-hadir': typeof AyahHadirRoute
   '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
@@ -321,10 +340,12 @@ export interface FileRoutesByFullPath {
   '/industri/': typeof IndustriIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/tentang-kami/': typeof TentangKamiIndexRoute
+  '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
   '/api/public/midtrans-webhook': typeof ApiPublicMidtransWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/ayah-hadir': typeof AyahHadirRoute
   '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
@@ -363,12 +384,15 @@ export interface FileRoutesByTo {
   '/industri': typeof IndustriIndexRoute
   '/program': typeof ProgramIndexRoute
   '/tentang-kami': typeof TentangKamiIndexRoute
+  '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
   '/api/public/midtrans-webhook': typeof ApiPublicMidtransWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/artikel': typeof ArtikelRouteWithChildren
+  '/auth': typeof AuthRoute
   '/ayah-hadir': typeof AyahHadirRoute
   '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
@@ -410,6 +434,7 @@ export interface FileRoutesById {
   '/industri/': typeof IndustriIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/tentang-kami/': typeof TentangKamiIndexRoute
+  '/_authenticated/admin/pesanan': typeof AuthenticatedAdminPesananRoute
   '/api/public/midtrans-webhook': typeof ApiPublicMidtransWebhookRoute
 }
 export interface FileRouteTypes {
@@ -417,6 +442,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/artikel'
+    | '/auth'
     | '/ayah-hadir'
     | '/detox-gadget'
     | '/faq'
@@ -458,10 +484,12 @@ export interface FileRouteTypes {
     | '/industri/'
     | '/program/'
     | '/tentang-kami/'
+    | '/admin/pesanan'
     | '/api/public/midtrans-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/ayah-hadir'
     | '/detox-gadget'
     | '/faq'
@@ -500,11 +528,14 @@ export interface FileRouteTypes {
     | '/industri'
     | '/program'
     | '/tentang-kami'
+    | '/admin/pesanan'
     | '/api/public/midtrans-webhook'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/artikel'
+    | '/auth'
     | '/ayah-hadir'
     | '/detox-gadget'
     | '/faq'
@@ -546,12 +577,15 @@ export interface FileRouteTypes {
     | '/industri/'
     | '/program/'
     | '/tentang-kami/'
+    | '/_authenticated/admin/pesanan'
     | '/api/public/midtrans-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ArtikelRoute: typeof ArtikelRouteWithChildren
+  AuthRoute: typeof AuthRoute
   AyahHadirRoute: typeof AyahHadirRoute
   DetoxGadgetRoute: typeof DetoxGadgetRoute
   FaqRoute: typeof FaqRoute
@@ -597,11 +631,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/artikel': {
       id: '/artikel'
       path: '/artikel'
       fullPath: '/artikel'
       preLoaderRoute: typeof ArtikelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ayah-hadir': {
@@ -891,6 +939,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TentangKamiLegalitasRouteImport
       parentRoute: typeof TentangKamiRoute
     }
+    '/_authenticated/admin/pesanan': {
+      id: '/_authenticated/admin/pesanan'
+      path: '/admin/pesanan'
+      fullPath: '/admin/pesanan'
+      preLoaderRoute: typeof AuthenticatedAdminPesananRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/midtrans-webhook': {
       id: '/api/public/midtrans-webhook'
       path: '/api/public/midtrans-webhook'
@@ -900,6 +955,17 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminPesananRoute: typeof AuthenticatedAdminPesananRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminPesananRoute: AuthenticatedAdminPesananRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface ArtikelRouteChildren {
   ArtikelSlugRoute: typeof ArtikelSlugRoute
@@ -957,7 +1023,9 @@ const TentangKamiRouteWithChildren = TentangKamiRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ArtikelRoute: ArtikelRouteWithChildren,
+  AuthRoute: AuthRoute,
   AyahHadirRoute: AyahHadirRoute,
   DetoxGadgetRoute: DetoxGadgetRoute,
   FaqRoute: FaqRoute,
