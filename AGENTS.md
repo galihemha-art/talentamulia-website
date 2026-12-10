@@ -24,3 +24,5 @@
 - Midtrans client configuration comes from MIDTRANS_CLIENT_KEY through the checkout DTO (publishable provider key only), not a VITE-prefixed secret; both keys and mode therefore switch together at runtime.
 - Webhook diagnostics use a signed zero-amount reserved Sandbox message on the same endpoint, never read or mutate orders, and are disabled in Production; diagnostic delivery is not proof of provider payment notification.
 - Pending order status reads reconcile directly with Midtrans when webhooks are delayed, matching order ID and amount before the locking RPC; provider errors never infer success.
+- Payment/quote emails go through the Resend connector in notify.server.ts; orders.paid_email_sent_at is claimed atomically before sending so paid emails go out once, and email failures never change the webhook response.
+- /admin/pesanan sits under _authenticated (client-only gate); admin server functions authorize by the verified JWT email before creating the admin client.
