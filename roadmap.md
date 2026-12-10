@@ -90,3 +90,7 @@
 - [x] Publikasi Lovable selesai untuk commit cf618f4.
 - [x] Pemilik memilih mengarahkan domain ke Lovable, bukan memperbarui Vercel. Pemeriksaan domain utama dan www mengonfirmasi DNS sesuai Lovable dan kepemilikan terverifikasi.
 - [ ] Penyelesaian domain utama dan www menunggu proses otomatis Lovable (status setting_up); setelah connected, periksa versi publik dan akses admin. Tidak ada perubahan DNS tambahan yang diperlukan berdasarkan pemeriksaan terakhir.
+
+## Webhook Midtrans 403 di situs publik
+- [x] Log alasan 403 tanpa nilai rahasia; publikasi ulang; konfigurasi server publik lengkap (pesan uji bertanda tangan 200).
+- [ ] Notifikasi asli Midtrans (pesanan uji TM-20261210-CUHDL, settlement) masih 403: tanda tangan Midtrans tidak cocok dengan MIDTRANS_SERVER_KEY tersimpan. Menunggu pemilik memastikan Server Key merchant M143243406 di dashboard Sandbox.
