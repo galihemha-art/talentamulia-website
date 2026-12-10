@@ -104,4 +104,7 @@
 - [x] Brief: Konsultasi Psikologi dewasa, area Sidoarjo & Surabaya, sekitar Rp50.000/hari (sementara).
 - [x] Formulir "Minta Jadwal Konsultasi" di /jadwal-konsultasi: tersimpan, email ke admin, tab Jadwal Konsultasi di admin; diuji di preview.
 - [ ] Terbitkan /jadwal-konsultasi (menunggu persetujuan pemilik).
-- [ ] Riset pesaing (ditawarkan), pilih saluran, materi iklan, pelacakan, kesiapan, persetujuan pembuatan (dibuat dalam status jeda).
+- [x] Riset pesaing; saluran Google Search; akun Google Ads "Talenta Mulia" dibuat; kata kunci & halaman tujuan /jadwal-konsultasi disetujui.
+- [ ] Teks iklan (menunggu persetujuan pemilik).
+- [ ] Pengukuran: konversi "formulir jadwal terkirim" di Google Ads + tag di situs (sesuai izin analitik).
+- [ ] Kesiapan & pembuatan kampanye Search (status jeda sampai disetujui).
