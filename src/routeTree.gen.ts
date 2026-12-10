@@ -48,6 +48,7 @@ import { Route as ProgramIndexRouteImport } from './routes/program.index'
 import { Route as ProgramMppRouteImport } from './routes/program.mpp'
 import { Route as TentangKamiIndexRouteImport } from './routes/tentang-kami.index'
 import { Route as TentangKamiLegalitasRouteImport } from './routes/tentang-kami.legalitas'
+import { Route as ApiPublicMidtransWebhookRouteImport } from './routes/api/public/midtrans-webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -245,6 +246,12 @@ const TentangKamiLegalitasRoute = TentangKamiLegalitasRouteImport.update({
   path: '/legalitas',
   getParentRoute: () => TentangKamiRoute,
 } as any)
+const ApiPublicMidtransWebhookRoute =
+  ApiPublicMidtransWebhookRouteImport.update({
+    id: '/api/public/midtrans-webhook',
+    path: '/api/public/midtrans-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -286,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/industri/': typeof IndustriIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/tentang-kami/': typeof TentangKamiIndexRoute
+  '/api/public/midtrans-webhook': typeof ApiPublicMidtransWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -323,6 +331,7 @@ export interface FileRoutesByTo {
   '/industri': typeof IndustriIndexRoute
   '/program': typeof ProgramIndexRoute
   '/tentang-kami': typeof TentangKamiIndexRoute
+  '/api/public/midtrans-webhook': typeof ApiPublicMidtransWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -365,6 +374,7 @@ export interface FileRoutesById {
   '/industri/': typeof IndustriIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/tentang-kami/': typeof TentangKamiIndexRoute
+  '/api/public/midtrans-webhook': typeof ApiPublicMidtransWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -408,6 +418,7 @@ export interface FileRouteTypes {
     | '/industri/'
     | '/program/'
     | '/tentang-kami/'
+    | '/api/public/midtrans-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -445,6 +456,7 @@ export interface FileRouteTypes {
     | '/industri'
     | '/program'
     | '/tentang-kami'
+    | '/api/public/midtrans-webhook'
   id:
     | '__root__'
     | '/'
@@ -486,6 +498,7 @@ export interface FileRouteTypes {
     | '/industri/'
     | '/program/'
     | '/tentang-kami/'
+    | '/api/public/midtrans-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -520,6 +533,7 @@ export interface RootRouteChildren {
   TestimoniRoute: typeof TestimoniRoute
   TokohSentralRoute: typeof TokohSentralRoute
   LayananSlugRoute: typeof LayananSlugRoute
+  ApiPublicMidtransWebhookRoute: typeof ApiPublicMidtransWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -797,6 +811,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TentangKamiLegalitasRouteImport
       parentRoute: typeof TentangKamiRoute
     }
+    '/api/public/midtrans-webhook': {
+      id: '/api/public/midtrans-webhook'
+      path: '/api/public/midtrans-webhook'
+      fullPath: '/api/public/midtrans-webhook'
+      preLoaderRoute: typeof ApiPublicMidtransWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -886,6 +907,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestimoniRoute: TestimoniRoute,
   TokohSentralRoute: TokohSentralRoute,
   LayananSlugRoute: LayananSlugRoute,
+  ApiPublicMidtransWebhookRoute: ApiPublicMidtransWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

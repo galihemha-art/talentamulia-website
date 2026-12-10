@@ -68,3 +68,10 @@
 - [ ] /kebijakan-layanan: route noindex dan placeholder sudah ada; isi final menunggu teks pemilik yang tidak ada dalam lampiran.
 - [ ] /kebijakan-privasi: halaman sudah ada; pemilik diminta memastikan apakah ada teks pengganti yang tidak ikut terlampir.
 - [x] 41 tes lulus; seluruh harga diuji, semua rute 200, desktop/mobile, tabs, anchor, FAQ, WhatsApp, metadata dan sitemap diverifikasi; tanpa error browser/resource; belum publish.
+
+## Pembayaran Midtrans — scope ketat, tanpa publish
+- [ ] Tabel layanan, pesanan, penawaran privat dan harga dari server.
+- [ ] Checkout, Snap, webhook tervalidasi dan status pembayaran minimal.
+- [ ] Form penawaran tersimpan tanpa notifikasi otomatis atau dashboard admin.
+- [ ] Uji aturan, formulir desktop/ponsel dan akses data privat.
+- [ ] Uji transaksi Midtrans menunggu kunci Sandbox dan konfigurasi webhook oleh pemilik.
