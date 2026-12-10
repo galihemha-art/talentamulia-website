@@ -141,8 +141,10 @@ async function finalizePayment(client: Awaited<ReturnType<typeof db>>, update: {
 }
 export async function handleMidtransWebhook(request: Request): Promise<Response> {
   const config = paymentConfig();
-  if (!config.serverKey)
+  if (!config.serverKey) {
+    console.error("Midtrans webhook rejected: MIDTRANS_SERVER_KEY is empty");
     return Response.json({ error: "Pembayaran belum dikonfigurasi" }, { status: 503 });
+  }
   const raw = await request.text();
   if (raw.length > 65536) return new Response("Payload too large", { status: 413 });
   let data: z.infer<typeof notificationSchema>;
@@ -162,10 +164,22 @@ export async function handleMidtransWebhook(request: Request): Promise<Response>
   const valid =
     signatureMatches(config.signatureKey || config.serverKey) ||
     (!config.production && Boolean(config.signatureKey) && signatureMatches(config.serverKey));
-  if (!valid) return new Response("Invalid signature", { status: 403 });
+  if (!valid) {
+    // Presence flags only; no secret values or derived data.
+    console.error("Midtrans webhook rejected 403: signature mismatch", {
+      order_id: data.order_id,
+      production: config.production,
+      server_key_set: Boolean(config.serverKey),
+      signature_key_set: Boolean(config.signatureKey),
+    });
+    return new Response("Invalid signature", { status: 403 });
+  }
   // A signed, reserved diagnostic message exercises delivery without touching orders.
   if (new URL(request.url).searchParams.get("sandbox_check") === "1") {
-    if (config.production) return new Response("Sandbox check disabled", { status: 403 });
+    if (config.production) {
+      console.error("Midtrans webhook rejected 403: sandbox check in production");
+      return new Response("Sandbox check disabled", { status: 403 });
+    }
     if (
       data.order_id !== "TM-00000000-PROBE" ||
       data.status_code !== "200" ||
