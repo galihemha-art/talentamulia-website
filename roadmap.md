@@ -99,3 +99,8 @@
 - [x] Penyebab 403: Midtrans menandatangani notifikasi dengan Signature Secret Key, bukan Server Key. Kunci itu kini tersimpan sebagai MIDTRANS_SIGNATURE_KEY dan dipakai verifikasi.
 - [x] Webhook publik menerima notifikasi bertanda tangan benar (200, order jadi paid, email terkirim) dan menolak tanda tangan salah (403).
 - [ ] Notifikasi asli dari Midtrans untuk transaksi Sandbox yang dibayar di simulator: belum terkonfirmasi; pesanan uji baru tidak muncul di API status penyedia.
+
+## Kampanye iklan pertama (10 Dec 2026)
+- [x] Brief: Konsultasi Psikologi dewasa, area Sidoarjo & Surabaya, sekitar Rp50.000/hari (sementara).
+- [ ] Tindakan pengunjung: menunggu keputusan pemilik (formulir jadwal konsultasi baru / WhatsApp saja / ganti ke psikotes karyawan); formulir penawaran yang ada khusus perusahaan.
+- [ ] Riset pesaing (ditawarkan), pilih saluran, materi iklan, pelacakan, kesiapan, persetujuan pembuatan (dibuat dalam status jeda).
