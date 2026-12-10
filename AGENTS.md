@@ -29,3 +29,4 @@
 
 - Both verified Midtrans status writers use a shared finalizer that awaits the paid-only email claim; this prevents status-check-first payments from missing email without changing verification or status precedence.
 - Tarif reads payment mode from the server and checkout uses its server DTO; both reuse booking-whatsapp for non-production handoffs so mode and messages stay consistent without exposing secrets.
+- Consultation scheduling requests live in consultation-rules.ts / consultation.server.ts / consultation.functions.ts and the service-role-only consultation_requests table; the form collects contact and preference fields only, never complaints, to stay within health-ad data rules.

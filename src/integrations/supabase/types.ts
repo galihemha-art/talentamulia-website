@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      consultation_requests: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          name: string
+          phone: string
+          preferred_date: string | null
+          session_mode: string
+          status: string
+          time_pref: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          name: string
+          phone: string
+          preferred_date?: string | null
+          session_mode: string
+          status?: string
+          time_pref: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string
+          phone?: string
+          preferred_date?: string | null
+          session_mode?: string
+          status?: string
+          time_pref?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           amount: number

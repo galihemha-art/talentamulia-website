@@ -102,5 +102,6 @@
 
 ## Kampanye iklan pertama (10 Dec 2026)
 - [x] Brief: Konsultasi Psikologi dewasa, area Sidoarjo & Surabaya, sekitar Rp50.000/hari (sementara).
-- [ ] Tindakan pengunjung: menunggu keputusan pemilik (formulir jadwal konsultasi baru / WhatsApp saja / ganti ke psikotes karyawan); formulir penawaran yang ada khusus perusahaan.
+- [x] Formulir "Minta Jadwal Konsultasi" di /jadwal-konsultasi: tersimpan, email ke admin, tab Jadwal Konsultasi di admin; diuji di preview.
+- [ ] Terbitkan /jadwal-konsultasi (menunggu persetujuan pemilik).
 - [ ] Riset pesaing (ditawarkan), pilih saluran, materi iklan, pelacakan, kesiapan, persetujuan pembuatan (dibuat dalam status jeda).

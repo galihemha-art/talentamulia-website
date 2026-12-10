@@ -4,7 +4,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { adminDataFn, updateQuoteStatusFn, updateScheduleFn } from "@/lib/admin.functions";
+import { adminDataFn, updateConsultationStatusFn, updateQuoteStatusFn, updateScheduleFn } from "@/lib/admin.functions";
+import { CONSULTATION_STATUSES } from "@/lib/consultation-rules";
 import { SESSION_MODE_LABELS, toWhatsAppNumber } from "@/lib/notify-rules";
 import { formatServicePrice } from "@/data/services";
 
@@ -15,7 +16,7 @@ const STATUS_LABELS: Record<string, string> = {
 export const Route = createFileRoute("/_authenticated/admin/pesanan")({
   validateSearch: (s: Record<string, unknown>): { status?: string | undefined; tab?: string | undefined } => ({
     ...(typeof s["status"] === "string" && s["status"] ? { status: s["status"] } : {}),
-    ...(s["tab"] === "penawaran" ? { tab: "penawaran" } : {}),
+    ...(s["tab"] === "penawaran" || s["tab"] === "konsultasi" ? { tab: s["tab"] } : {}),
   }),
   head: () => ({ meta: [{ title: "Admin Pesanan – Talenta Mulia" }, { name: "robots", content: "noindex, nofollow" }] }),
   component: AdminPage,
@@ -35,6 +36,8 @@ function AdminPage() {
   const saveQuote = useServerFn(updateQuoteStatusFn);
   const schedule = useMutation({ mutationFn: saveSchedule, onSettled: () => qc.invalidateQueries({ queryKey: ["admin-data"] }) });
   const quote = useMutation({ mutationFn: saveQuote, onSettled: () => qc.invalidateQueries({ queryKey: ["admin-data"] }) });
+  const saveConsultation = useServerFn(updateConsultationStatusFn);
+  const consult = useMutation({ mutationFn: saveConsultation, onSettled: () => qc.invalidateQueries({ queryKey: ["admin-data"] }) });
 
   async function signOut() {
     await qc.cancelQueries();
@@ -53,7 +56,7 @@ function AdminPage() {
         <Button onClick={signOut} variant="outline" className="mt-6 rounded-full">Keluar</Button>
       </section>
     );
-  const { orders, quotes } = query.data;
+  const { orders, quotes, consultations } = query.data;
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10">
@@ -61,10 +64,11 @@ function AdminPage() {
         <h1 className="text-3xl font-bold text-primary">Admin Pesanan</h1>
         <Button onClick={signOut} variant="outline" className="rounded-full">Keluar</Button>
       </div>
-      <Tabs value={search.tab ?? "pesanan"} onValueChange={(v) => void navigate({ to: ".", search: (p) => ({ ...p, tab: v === "penawaran" ? "penawaran" : undefined }) })} className="mt-6">
+      <Tabs value={search.tab ?? "pesanan"} onValueChange={(v) => void navigate({ to: ".", search: (p) => ({ ...p, tab: v === "penawaran" || v === "konsultasi" ? v : undefined }) })} className="mt-6">
         <TabsList>
           <TabsTrigger value="pesanan">Pesanan</TabsTrigger>
           <TabsTrigger value="penawaran">Penawaran</TabsTrigger>
+          <TabsTrigger value="konsultasi">Jadwal Konsultasi</TabsTrigger>
         </TabsList>
         <TabsContent value="pesanan">
           <label className="mt-4 flex items-center gap-2 text-sm">
@@ -132,6 +136,37 @@ function AdminPage() {
                     </td>
                   </tr>
                 ))}
+              </tbody>
+            </table>
+          </div>
+        </TabsContent>
+        <TabsContent value="konsultasi">
+          <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+            <table className="w-full min-w-[860px] text-left text-sm">
+              <thead className="bg-secondary/50"><tr>{["Tanggal", "Nama", "Kontak", "Waktu / mode", "Tanggal diinginkan", "Status", ""].map((h) => <th key={h} className="px-3 py-2">{h}</th>)}</tr></thead>
+              <tbody>
+                {consultations.length === 0 && <tr><td colSpan={7} className="px-3 py-6 text-center text-muted-foreground">Belum ada permintaan jadwal.</td></tr>}
+                {consultations.map((c) => {
+                  const wa = toWhatsAppNumber(c.phone);
+                  return (
+                    <tr key={c.id} className="border-t border-border align-top">
+                      <td className="px-3 py-2 whitespace-nowrap">{fmtDate(c.created_at)}</td>
+                      <td className="px-3 py-2 font-semibold">{c.name}</td>
+                      <td className="px-3 py-2">{c.phone}{c.email ? <><br /><span className="text-muted-foreground">{c.email}</span></> : null}</td>
+                      <td className="px-3 py-2">{c.time_pref} · {SESSION_MODE_LABELS[c.session_mode] ?? c.session_mode}</td>
+                      <td className="px-3 py-2">{c.preferred_date ?? "-"}</td>
+                      <td className="px-3 py-2">
+                        <select aria-label={`Status ${c.name}`} className={selectCls} value={c.status} disabled={consult.isPending}
+                          onChange={(e) => consult.mutate({ data: { id: c.id, status: e.target.value as (typeof CONSULTATION_STATUSES)[number] } })}>
+                          <option value="baru">Baru</option><option value="dihubungi">Dihubungi</option><option value="terjadwal">Terjadwal</option><option value="batal">Batal</option>
+                        </select>
+                      </td>
+                      <td className="px-3 py-2">
+                        {wa ? <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-blue underline">WhatsApp</a> : null}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

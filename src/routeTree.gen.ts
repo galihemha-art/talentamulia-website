@@ -17,6 +17,7 @@ import { Route as AyahHadirRouteImport } from './routes/ayah-hadir'
 import { Route as DetoxGadgetRouteImport } from './routes/detox-gadget'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as IndustriRouteImport } from './routes/industri'
+import { Route as JadwalKonsultasiRouteImport } from './routes/jadwal-konsultasi'
 import { Route as KebijakanLayananRouteImport } from './routes/kebijakan-layanan'
 import { Route as KebijakanPrivasiRouteImport } from './routes/kebijakan-privasi'
 import { Route as KesehatanRouteImport } from './routes/kesehatan'
@@ -94,6 +95,11 @@ const FaqRoute = FaqRouteImport.update({
 const IndustriRoute = IndustriRouteImport.update({
   id: '/industri',
   path: '/industri',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JadwalKonsultasiRoute = JadwalKonsultasiRouteImport.update({
+  id: '/jadwal-konsultasi',
+  path: '/jadwal-konsultasi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KebijakanLayananRoute = KebijakanLayananRouteImport.update({
@@ -303,6 +309,7 @@ export interface FileRoutesByFullPath {
   '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
   '/industri': typeof IndustriRouteWithChildren
+  '/jadwal-konsultasi': typeof JadwalKonsultasiRoute
   '/kebijakan-layanan': typeof KebijakanLayananRoute
   '/kebijakan-privasi': typeof KebijakanPrivasiRoute
   '/kesehatan': typeof KesehatanRoute
@@ -349,6 +356,7 @@ export interface FileRoutesByTo {
   '/ayah-hadir': typeof AyahHadirRoute
   '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
+  '/jadwal-konsultasi': typeof JadwalKonsultasiRoute
   '/kebijakan-layanan': typeof KebijakanLayananRoute
   '/kebijakan-privasi': typeof KebijakanPrivasiRoute
   '/kesehatan': typeof KesehatanRoute
@@ -397,6 +405,7 @@ export interface FileRoutesById {
   '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
   '/industri': typeof IndustriRouteWithChildren
+  '/jadwal-konsultasi': typeof JadwalKonsultasiRoute
   '/kebijakan-layanan': typeof KebijakanLayananRoute
   '/kebijakan-privasi': typeof KebijakanPrivasiRoute
   '/kesehatan': typeof KesehatanRoute
@@ -447,6 +456,7 @@ export interface FileRouteTypes {
     | '/detox-gadget'
     | '/faq'
     | '/industri'
+    | '/jadwal-konsultasi'
     | '/kebijakan-layanan'
     | '/kebijakan-privasi'
     | '/kesehatan'
@@ -493,6 +503,7 @@ export interface FileRouteTypes {
     | '/ayah-hadir'
     | '/detox-gadget'
     | '/faq'
+    | '/jadwal-konsultasi'
     | '/kebijakan-layanan'
     | '/kebijakan-privasi'
     | '/kesehatan'
@@ -540,6 +551,7 @@ export interface FileRouteTypes {
     | '/detox-gadget'
     | '/faq'
     | '/industri'
+    | '/jadwal-konsultasi'
     | '/kebijakan-layanan'
     | '/kebijakan-privasi'
     | '/kesehatan'
@@ -590,6 +602,7 @@ export interface RootRouteChildren {
   DetoxGadgetRoute: typeof DetoxGadgetRoute
   FaqRoute: typeof FaqRoute
   IndustriRoute: typeof IndustriRouteWithChildren
+  JadwalKonsultasiRoute: typeof JadwalKonsultasiRoute
   KebijakanLayananRoute: typeof KebijakanLayananRoute
   KebijakanPrivasiRoute: typeof KebijakanPrivasiRoute
   KesehatanRoute: typeof KesehatanRoute
@@ -678,6 +691,13 @@ declare module '@tanstack/react-router' {
       path: '/industri'
       fullPath: '/industri'
       preLoaderRoute: typeof IndustriRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jadwal-konsultasi': {
+      id: '/jadwal-konsultasi'
+      path: '/jadwal-konsultasi'
+      fullPath: '/jadwal-konsultasi'
+      preLoaderRoute: typeof JadwalKonsultasiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kebijakan-layanan': {
@@ -1030,6 +1050,7 @@ const rootRouteChildren: RootRouteChildren = {
   DetoxGadgetRoute: DetoxGadgetRoute,
   FaqRoute: FaqRoute,
   IndustriRoute: IndustriRouteWithChildren,
+  JadwalKonsultasiRoute: JadwalKonsultasiRoute,
   KebijakanLayananRoute: KebijakanLayananRoute,
   KebijakanPrivasiRoute: KebijakanPrivasiRoute,
   KesehatanRoute: KesehatanRoute,
