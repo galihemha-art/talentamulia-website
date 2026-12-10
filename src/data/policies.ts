@@ -75,7 +75,13 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
   {
     heading: "Pengukuran kunjungan dengan Google Analytics",
     paragraphs: [
-      "Jika Anda mengizinkan Analytics, Google menerima data kunjungan halaman, informasi perangkat dan klik WhatsApp, telepon, serta peta untuk mengukur penggunaan situs. Cookie Analytics dapat mengenali kunjungan berikutnya. Event khusus kami tidak memuat nama, email, nomor WhatsApp, nama organisasi atau isi pesan formulir. Pelacakan ini tidak digunakan untuk personalisasi iklan. Analytics tidak dimuat sebelum persetujuan, dan Global Privacy Control mengesampingkan izin sebelumnya. Gunakan tombol Pengaturan privasi Analytics untuk menolak atau menarik persetujuan kapan saja; penarikan menghentikan pengukuran berikutnya. Persetujuan formulir terpisah dari persetujuan Analytics. Pilihan dan waktu persetujuan disimpan di browser.",
+      "Jika Anda mengizinkan Analytics, Google menerima data kunjungan halaman, informasi perangkat dan klik WhatsApp, telepon, serta peta untuk mengukur penggunaan situs. Cookie Analytics dapat mengenali kunjungan berikutnya. Event khusus kami tidak memuat nama, email, nomor WhatsApp, nama organisasi atau isi pesan formulir. Pelacakan ini tidak digunakan untuk personalisasi iklan. Analytics tidak dimuat sebelum persetujuan, dan Global Privacy Control mengesampingkan izin sebelumnya. Gunakan tombol Pengaturan privasi (ikon perisai) untuk menolak atau menarik persetujuan kapan saja; penarikan menghentikan pengukuran berikutnya. Persetujuan formulir terpisah dari persetujuan Analytics. Pilihan dan waktu persetujuan disimpan di browser.",
+    ],
+  },
+  {
+    heading: "Pengukuran iklan dengan Google Ads",
+    paragraphs: [
+      "Jika Anda mengizinkan pengukuran iklan, situs memuat tag Google Ads yang memakai cookie untuk mencatat apakah kunjungan dari iklan kami berakhir dengan permintaan jadwal konsultasi yang terkirim. Google menerima informasi klik iklan, halaman dan perangkat, serta tanda bahwa formulir terkirim. Nama, email, nomor WhatsApp, isi formulir dan keluhan tidak pernah dikirim ke Google. Data ini dipakai untuk mengukur dan mengoptimalkan iklan kami, bukan untuk personalisasi iklan, remarketing atau pencocokan data pelanggan. Tag tidak dimuat sebelum persetujuan, persetujuan ini terpisah dari Analytics, dan Global Privacy Control mengesampingkan izin sebelumnya. Anda dapat menarik persetujuan kapan saja lewat tombol Pengaturan privasi; penarikan menghentikan pengukuran berikutnya. Kebijakan Google: https://business.safety.google/privacy/.",
     ],
   },
   {

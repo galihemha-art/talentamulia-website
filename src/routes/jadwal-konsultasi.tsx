@@ -7,6 +7,7 @@ import { PaymentConsent, PaymentField, fieldClass } from "@/components/site/Paym
 import { consultationSchema } from "@/lib/consultation-rules";
 import { submitConsultationFn } from "@/lib/consultation.functions";
 import { paymentHead } from "@/lib/payment-ui";
+import { trackConsultationConversion } from "@/lib/google-ads";
 
 export const Route = createFileRoute("/jadwal-konsultasi")({
   head: () =>
@@ -33,6 +34,7 @@ function ConsultationPage() {
     }
     try {
       await mutation.mutateAsync({ data: parsed.data });
+      trackConsultationConversion();
     } catch {
       setError("Permintaan belum tersimpan. Coba lagi atau hubungi kami via WhatsApp.");
     }

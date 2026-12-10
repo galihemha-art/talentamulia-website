@@ -106,5 +106,5 @@
 - [ ] Terbitkan /jadwal-konsultasi (menunggu persetujuan pemilik).
 - [x] Riset pesaing; saluran Google Search; akun Google Ads "Talenta Mulia" dibuat; kata kunci & halaman tujuan /jadwal-konsultasi disetujui.
 - [ ] Teks iklan (menunggu persetujuan pemilik).
-- [ ] Pengukuran: konversi "formulir jadwal terkirim" di Google Ads + tag di situs (sesuai izin analitik).
+- [x] Pengukuran: konversi "formulir jadwal terkirim" di Google Ads + tag di situs dengan izin iklan terpisah (diuji di preview; perlu terbit).
 - [ ] Kesiapan & pembuatan kampanye Search (status jeda sampai disetujui).
