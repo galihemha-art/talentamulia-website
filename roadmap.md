@@ -74,4 +74,4 @@
 - [x] Checkout, pemuatan Snap, webhook tervalidasi dan status pembayaran minimal; tes server memakai penyedia tiruan.
 - [x] Form penawaran tersimpan dan dikonfirmasi di Cloud, tanpa notifikasi otomatis atau dashboard admin.
 - [x] 81 tes lulus; formulir desktop/ponsel, harga, usia wajib, status pesanan dan akses privat diperiksa.
-- [ ] Uji transaksi dan notifikasi Midtrans sebenarnya: permintaan transaksi Sandbox ditolak HTTP 401; menunggu konfirmasi/penggantian pasangan kunci yang sesuai dan konfigurasi webhook setelah publikasi disetujui.
+- [ ] Uji transaksi dan notifikasi Midtrans sebenarnya: pemilik mengonfirmasi kunci Sandbox; pemeriksaan autentikasi ulang tetap HTTP 401. Menunggu penggantian pasangan kunci Sandbox melalui formulir aman dan konfigurasi webhook setelah publikasi disetujui.
