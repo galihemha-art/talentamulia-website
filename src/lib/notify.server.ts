@@ -2,7 +2,7 @@ import { EMAIL_FROM, buildPaidEmails, buildQuoteEmail, type QuoteRow } from "./n
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/resend";
 
-export async function sendEmail(mail: { to: string; subject: string; html: string; text: string }) {
+export async function sendEmail(mail: { to: string; subject: string; html: string; text: string }, context?: { order_id: string; recipient: string }) {
   const lovableKey = process.env["LOVABLE_API_KEY"];
   const resendKey = process.env["RESEND_API_KEY"];
   if (!lovableKey || !resendKey) throw new Error("Email belum dikonfigurasi");
@@ -16,9 +16,15 @@ export async function sendEmail(mail: { to: string; subject: string; html: strin
     },
     body: JSON.stringify({ from: EMAIL_FROM, to: [mail.to], subject: mail.subject, html: mail.html, text: mail.text }),
   });
+  const responseBody = await response.text();
   if (!response.ok) {
-    throw new Error(`Resend request failed [${response.status}]: ${(await response.text()).slice(0, 500)}`);
+    // Provider failure text is retained, never the request, credentials or client's note.
+    console.error("Resend email response", { ...context, status: response.status, error: responseBody.slice(0, 500) });
+    throw new Error(`Resend request failed [${response.status}]: ${responseBody.slice(0, 500)}`);
   }
+  const result: unknown = JSON.parse(responseBody);
+  const id = result && typeof result === "object" && "id" in result ? result.id : undefined;
+  console.info("Resend email response", { ...context, status: response.status, id });
 }
 
 async function db() {
@@ -39,11 +45,15 @@ export async function notifyOrderPaidOnce(orderId: string) {
       .select("order_id,amount,customer_name,customer_phone,customer_email,participant_name,participant_age,time_pref,session_mode,services(name)")
       .maybeSingle();
     if (error) throw new Error(`claim failed: ${error.message}`);
-    if (!data) return; // not paid, or already notified
+    if (!data) {
+      console.info("Paid email skipped (not paid or already claimed)", { order_id: orderId });
+      return;
+    }
+    console.info("Paid email claim acquired", { order_id: orderId });
     const mails = buildPaidEmails({ ...data, service_name: data.services?.name ?? "Layanan Talenta Mulia" });
     for (const [who, mail] of [["client", mails.client], ["admin", mails.admin]] as const) {
       try {
-        await sendEmail(mail);
+        await sendEmail(mail, { order_id: orderId, recipient: who });
       } catch (e) {
         console.error(`Paid email to ${who} failed`, { order_id: orderId, error: e instanceof Error ? e.message : String(e) });
       }

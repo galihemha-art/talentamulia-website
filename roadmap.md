@@ -78,3 +78,7 @@
 - [ ] Uji transaksi dan notifikasi Midtrans sebenarnya: pemilik mengonfirmasi dan memperbarui kunci Sandbox; autentikasi berhasil (HTTP 200, transaksi pemeriksaan tidak ditemukan). Uji pembayaran penuh dan notifikasi masih menunggu konfigurasi webhook setelah publikasi disetujui.
 - [x] Pemeriksaan aman webhook: diagnostik bertanda tangan dan skrip tersedia; 12 tes server serta pemeriksaan HTTP lokal lulus tanpa membuat atau mengubah pesanan.
 - [ ] Jalankan skrip pada situs publik setelah publikasi disetujui; verifikasi pengiriman nyata dari Midtrans dengan notifikasi transaksi Sandbox terpisah, bukan hasil diagnostik.
+
+## Perbaikan email pembayaran Sandbox — scope ketat
+- [x] Satukan finalisasi terverifikasi webhook dan pemeriksaan status; await email dan log respons Resend, tetap idempoten.
+- [x] 98 tes lulus; pesanan TM-20261210-MN0ML settlement di simulator BCA, webhook lokal 200 setelah dua respons Resend 200, kedua email delivered; pengulangan tidak mengirim ulang. Pengujian situs publik menunggu persetujuan publikasi.

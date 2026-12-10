@@ -10,6 +10,8 @@ const variables = [
   "MIDTRANS_IS_PRODUCTION",
   "SUPABASE_URL",
   "SUPABASE_SERVICE_ROLE_KEY",
+  "LOVABLE_API_KEY",
+  "RESEND_API_KEY",
 ];
 const saved = Object.fromEntries(variables.map((key) => [key, process.env[key]]));
 let vite, payments, calls, service, storedOrder;
@@ -40,8 +42,10 @@ beforeEach(() => {
   process.env["MIDTRANS_IS_PRODUCTION"] = "false";
   process.env["SUPABASE_URL"] = "https://database.example.com";
   process.env["SUPABASE_SERVICE_ROLE_KEY"] = "unit-test-database-fixture";
+  process.env["LOVABLE_API_KEY"] = "unit-test-gateway-fixture";
+  process.env["RESEND_API_KEY"] = "unit-test-resend-fixture";
   calls = [];
-  storedOrder = { status: "pending", amount: 300000, services: { name: "Konsultasi Psikologi" } };
+  storedOrder = { paid_email_sent_at: null, customer_name: "Uji", customer_phone: "081234567890", customer_email: "test@example.com", time_pref: "Pagi", session_mode: "zoom", order_id: "TM-20261210-ABCDE", status: "pending", amount: 300000, services: { name: "Konsultasi Psikologi" } };
   service = {
     slug: "konsultasi-psikologi",
     name: "Konsultasi Psikologi",
@@ -54,6 +58,12 @@ beforeEach(() => {
     const path = new URL(typeof url === "string" ? url : url.url).pathname;
     const body = options.body ? JSON.parse(options.body) : null;
     calls.push({ path, body, method: options.method ?? "GET" });
+    if (path.endsWith("/emails")) return json({ id: `email-${calls.length}` });
+    if (path.endsWith("/orders") && options.method === "PATCH" && body.paid_email_sent_at) {
+      if (storedOrder.status !== "paid" || storedOrder.paid_email_sent_at) return new Response(null, { status: 204 });
+      storedOrder.paid_email_sent_at = body.paid_email_sent_at;
+      return json(storedOrder);
+    }
     if (path.endsWith("/services")) return json(service);
     if (path.endsWith("/transactions")) return json({ token: "unit-test-snap-fixture" });
     if (path.endsWith("/status"))
@@ -213,7 +223,9 @@ test("pending order is reconciled against confirmed provider status when webhook
 test("status check cannot reconcile a different order or mismatched amount", async () => {
   const stub = globalThis.fetch;
   for (const changed of [{ order_id: "TM-20261210-WRONG" }, { gross_amount: "1.00" }]) {
-    calls = [];
+    process.env["LOVABLE_API_KEY"] = "unit-test-gateway-fixture";
+  process.env["RESEND_API_KEY"] = "unit-test-resend-fixture";
+  calls = [];
     globalThis.fetch = async (url, options) => {
       if (new URL(url).pathname.endsWith("/status")) return json({
         order_id: "TM-20261210-ABCDE", gross_amount: "300000.00", transaction_status: "settlement", ...changed,
@@ -235,4 +247,50 @@ test("already paid order is not downgraded by a status check", async () => {
   storedOrder.status = "paid";
   expect((await payments.getOrderStatus("TM-20261210-ABCDE")).status).toBe("paid");
   expect(calls.some((call) => call.path.endsWith("/status"))).toBe(false);
+});
+
+test("first paid webhook awaits both Resend emails and duplicate does not resend", async () => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const stub = globalThis.fetch;
+  globalThis.fetch = async (url, options) => {
+    if (new URL(typeof url === "string" ? url : url.url).pathname.endsWith("/emails")) await gate;
+    return stub(url, options);
+  };
+  let completed = false;
+  const pending = payments.handleMidtransWebhook(notification()).then(result => { completed = true; return result; });
+  // Observe entry into Resend without time-based waits.
+  while (!storedOrder.paid_email_sent_at) await new Promise(resolve => setImmediate(resolve));
+  expect(completed).toBe(false);
+  release();
+  expect((await pending).status).toBe(200);
+  const emails = calls.filter(call => call.path.endsWith("/emails"));
+  expect(emails.length).toBe(2);
+  expect(emails[0].body.to).toEqual(["test@example.com"]);
+  expect(emails[1].body.to).toEqual(["psikolog.bundalia@gmail.com"]);
+  expect((await payments.handleMidtransWebhook(notification())).status).toBe(200);
+  expect(calls.filter(call => call.path.endsWith("/emails")).length).toBe(2);
+});
+test("status-check-first sends two emails and later webhook does not resend", async () => {
+  expect((await payments.getOrderStatus("TM-20261210-ABCDE")).status).toBe("paid");
+  expect(calls.filter(call => call.path.endsWith("/emails")).length).toBe(2);
+  expect((await payments.handleMidtransWebhook(notification())).status).toBe(200);
+  expect(calls.filter(call => call.path.endsWith("/emails")).length).toBe(2);
+});
+test("Resend failure still attempts both recipients and webhook returns 200", async () => {
+  const stub = globalThis.fetch;
+  globalThis.fetch = async (url, options) => {
+    const result = await stub(url, options);
+    return new URL(typeof url === "string" ? url : url.url).pathname.endsWith("/emails")
+      ? Response.json({ message: "provider-test-failure" }, { status: 503 }) : result;
+  };
+  expect((await payments.handleMidtransWebhook(notification())).status).toBe(200);
+  expect(calls.filter(call => call.path.endsWith("/emails")).length).toBe(2);
+});
+test("pending verified notification does not send paid emails", async () => {
+  const stub = globalThis.fetch;
+  globalThis.fetch = async (url, options) => new URL(typeof url === "string" ? url : url.url).pathname.endsWith("/status")
+    ? json({ order_id: "TM-20261210-ABCDE", gross_amount: "300000.00", transaction_status: "pending" }) : stub(url, options);
+  expect((await payments.handleMidtransWebhook(notification())).status).toBe(200);
+  expect(calls.filter(call => call.path.endsWith("/emails")).length).toBe(0);
 });

@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
+import type { Json } from "@/integrations/supabase/types";
 import {
   checkoutSchema,
   quoteSchema,
@@ -126,6 +127,18 @@ const providerStatusSchema = z
     transaction_id: z.string().optional(),
   })
   .passthrough();
+// Both verified confirmation paths finalize through the same paid-only, atomic email claim.
+async function finalizePayment(client: Awaited<ReturnType<typeof db>>, update: {
+  p_order_id: string; p_amount: number; p_status: string; p_payment_type: string;
+  p_transaction_id: string; p_notification: Json;
+}) {
+  const result = await client.rpc("apply_midtrans_status", update);
+  if (!result.error) {
+    const { notifyOrderPaidOnce } = await import("./notify.server");
+    await notifyOrderPaidOnce(update.p_order_id);
+  }
+  return result;
+}
 export async function handleMidtransWebhook(request: Request): Promise<Response> {
   const config = paymentConfig();
   if (!config.serverKey)
@@ -194,7 +207,7 @@ export async function handleMidtransWebhook(request: Request): Promise<Response>
     if (!order || order.amount !== amount) return new Response("Order mismatch", { status: 409 });
     // Remove signature: the raw provider fields are retained, never secret-derived signatures.
     const { signature_key: _signature, ...notification } = data;
-    const { error } = await client.rpc("apply_midtrans_status", {
+    const { error } = await finalizePayment(client, {
       p_order_id: data.order_id,
       p_amount: amount,
       p_status: mapMidtransStatus(confirmed.transaction_status, confirmed.fraud_status),
@@ -204,8 +217,6 @@ export async function handleMidtransWebhook(request: Request): Promise<Response>
     });
     if (error) return new Response("Update unavailable", { status: 503 });
     // Email failures are logged inside and never change the response to Midtrans.
-    const { notifyOrderPaidOnce } = await import("./notify.server");
-    await notifyOrderPaidOnce(data.order_id);
     console.info("Midtrans verified notification applied", {
       mode: config.production ? "production" : "sandbox",
     });
@@ -236,7 +247,7 @@ export async function getOrderStatus(orderId: string) {
           const confirmed = providerStatusSchema.parse(await response.json());
           const amount = rupiahAmount(confirmed.gross_amount);
           if (confirmed.order_id === orderId && amount === data.amount) {
-            const { error: updateError } = await client.rpc("apply_midtrans_status", {
+            const { error: updateError } = await finalizePayment(client, {
               p_order_id: orderId,
               p_amount: amount,
               p_status: mapMidtransStatus(confirmed.transaction_status, confirmed.fraud_status),

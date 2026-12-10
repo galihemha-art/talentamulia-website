@@ -26,3 +26,5 @@
 - Pending order status reads reconcile directly with Midtrans when webhooks are delayed, matching order ID and amount before the locking RPC; provider errors never infer success.
 - Payment/quote emails go through the Resend connector in notify.server.ts; orders.paid_email_sent_at is claimed atomically before sending so paid emails go out once, and email failures never change the webhook response.
 - /admin/pesanan sits under _authenticated (client-only gate); admin server functions authorize by the verified JWT email before creating the admin client.
+
+- Both verified Midtrans status writers use a shared finalizer that awaits the paid-only email claim; this prevents status-check-first payments from missing email without changing verification or status precedence.
