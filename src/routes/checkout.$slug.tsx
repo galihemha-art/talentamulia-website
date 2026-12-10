@@ -9,6 +9,7 @@ import { checkoutSchema, needsParticipantAge } from "@/lib/payment-rules";
 import { createTransactionFn } from "@/lib/payments.functions";
 import { checkoutOptions, loadSnap, paymentHead } from "@/lib/payment-ui";
 import { formatServicePrice } from "@/data/services";
+import { bookingWhatsAppUrl } from "@/lib/booking-whatsapp";
 export const Route = createFileRoute("/checkout/$slug")({
   loader: ({ context, params }) =>
     context.queryClient.ensureQueryData(checkoutOptions(params.slug)),
@@ -82,6 +83,21 @@ function CheckoutPage() {
       setError(cause instanceof Error ? cause.message : "Pembayaran belum dapat dibuka.");
       setOpening(false);
     }
+  }
+  if (!service.production) {
+    return (
+      <main className="mx-auto max-w-2xl px-5 py-16 md:py-24">
+        <Link to="/tarif" className="text-sm font-semibold text-brand-blue">← Kembali ke tarif</Link>
+        <section className="mt-6 rounded-2xl border border-border bg-card p-6 text-center md:p-10">
+          <h1 className="text-3xl font-bold text-primary">Pembayaran online segera hadir</h1>
+          <h2 className="mt-5 text-xl font-semibold text-primary">{service.name}</h2>
+          <p className="mt-3 text-muted-foreground">Silakan pesan layanan melalui WhatsApp.</p>
+          <Button asChild size="lg" className="mt-7 rounded-full">
+            <a href={bookingWhatsAppUrl(service.name)} target="_blank" rel="noopener noreferrer">Pesan via WhatsApp</a>
+          </Button>
+        </section>
+      </main>
+    );
   }
   return (
     <main className="mx-auto max-w-5xl px-5 py-14 md:py-20">

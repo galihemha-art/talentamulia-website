@@ -1,6 +1,11 @@
 import { queryOptions } from "@tanstack/react-query";
-import { checkoutServiceFn, orderStatusFn } from "./payments.functions";
+import { checkoutServiceFn, orderStatusFn, paymentModeFn } from "./payments.functions";
 import { notFound } from "@tanstack/react-router";
+export const paymentModeOptions = () => queryOptions({
+  queryKey: ["payment-mode"],
+  queryFn: () => paymentModeFn(),
+  staleTime: 0,
+});
 export const checkoutOptions = (slug: string) =>
   queryOptions({
     queryKey: ["checkout-service", slug],

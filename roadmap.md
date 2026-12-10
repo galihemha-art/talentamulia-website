@@ -82,3 +82,9 @@
 ## Perbaikan email pembayaran Sandbox — scope ketat
 - [x] Satukan finalisasi terverifikasi webhook dan pemeriksaan status; await email dan log respons Resend, tetap idempoten.
 - [x] 98 tes lulus; pesanan TM-20261210-MN0ML settlement di simulator BCA, webhook lokal 200 setelah dua respons Resend 200, kedua email delivered; pengulangan tidak mengirim ulang. Pengujian situs publik menunggu persetujuan publikasi.
+
+## Pemesanan WhatsApp selama Sandbox dan publikasi
+- [x] Tarif dan checkout memakai pesan WhatsApp yang sama selama mode bukan Production.
+- [x] Pulihkan ikatan konfigurasi Lovable Cloud sebelum publikasi.
+- [x] Kelima kartu Tarif dan checkout diuji di browser; 100 tes lulus; pemeriksaan keamanan dasar tanpa temuan.
+- [ ] Publikasikan dan periksa situs publik serta konfigurasi login.

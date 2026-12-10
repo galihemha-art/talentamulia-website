@@ -114,6 +114,15 @@ test("server ignores browser amount and uses service price for order and Midtran
   expect(order.body.amount).toBe(300000);
   expect(snap.body.expiry).toEqual({ unit: "hours", duration: 24 });
 });
+test("online booking is enabled only for the exact production value true", () => {
+  for (const value of [undefined, "false", "TRUE", "1", ""]) {
+    if (value === undefined) delete process.env["MIDTRANS_IS_PRODUCTION"];
+    else process.env["MIDTRANS_IS_PRODUCTION"] = value;
+    expect(payments.paymentConfig().production).toBe(false);
+  }
+  process.env["MIDTRANS_IS_PRODUCTION"] = "true";
+  expect(payments.paymentConfig().production).toBe(true);
+});
 test("inactive or checkout-disabled service cannot create an order", async () => {
   service.active = false;
   await expect(payments.createTransaction(input)).rejects.toThrow("tidak tersedia");

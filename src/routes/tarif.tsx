@@ -1,4 +1,8 @@
 import { PageH1Text } from "@/components/site/PageH1Text";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ErrorComponent, NotFoundComponent } from "@/components/site/RouteBoundaries";
+import { paymentModeOptions } from "@/lib/payment-ui";
+import { bookingWhatsAppUrl } from "@/lib/booking-whatsapp";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -31,6 +35,9 @@ const WHATSAPP_URL = "https://wa.me/6282132990498";
 
 
 export const Route = createFileRoute("/tarif")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(paymentModeOptions()),
+  errorComponent: ErrorComponent,
+  notFoundComponent: NotFoundComponent,
   head: () =>
     withPageSeo("/tarif", {
       meta: [
@@ -130,6 +137,7 @@ function ServiceCards({ kategori }: { kategori: ServiceCategory }) {
 }
 
 function ServiceCard({ service }: { service: Service }) {
+  const { data: { production } } = useSuspenseQuery(paymentModeOptions());
   return (
     <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-soft">
       <h3 className="text-xl font-bold text-primary">{service.nama}</h3>
@@ -145,12 +153,14 @@ function ServiceCard({ service }: { service: Service }) {
       </p>
       <div className="mt-auto pt-6">
         <Button asChild size="lg" className="w-full rounded-full">
-          <Link to="/checkout/$slug" params={{ slug: service.slug }}>
+          {production ? <Link to="/checkout/$slug" params={{ slug: service.slug }}>
             <CreditCard aria-hidden="true" /> Pesan &amp; Bayar
-          </Link>
+          </Link> : <a href={bookingWhatsAppUrl(service.nama)} target="_blank" rel="noopener noreferrer">
+            <MessageCircle aria-hidden="true" /> Pesan via WhatsApp
+          </a>}
         </Button>
         <p className="mt-2 text-center text-xs text-muted-foreground">
-          Isi data pemesanan dan lanjutkan ke Midtrans
+          {production ? "Isi data pemesanan dan lanjutkan ke Midtrans" : "Hubungi kami untuk pemesanan layanan"}
         </p>
       </div>
     </article>

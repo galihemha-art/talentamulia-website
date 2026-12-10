@@ -28,3 +28,4 @@
 - /admin/pesanan sits under _authenticated (client-only gate); admin server functions authorize by the verified JWT email before creating the admin client.
 
 - Both verified Midtrans status writers use a shared finalizer that awaits the paid-only email claim; this prevents status-check-first payments from missing email without changing verification or status precedence.
+- Tarif reads payment mode from the server and checkout uses its server DTO; both reuse booking-whatsapp for non-production handoffs so mode and messages stay consistent without exposing secrets.

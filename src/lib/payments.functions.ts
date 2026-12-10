@@ -2,6 +2,12 @@ import { createServerFn } from "@tanstack/react-start";
 import { setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { checkoutSchema, quoteSchema, orderIdSchema } from "./payment-rules";
+export const paymentModeFn = createServerFn({ method: "GET" })
+  .handler(async () => {
+    setResponseHeader("Cache-Control", "no-store");
+    const { paymentConfig } = await import("./payments.server");
+    return { production: paymentConfig().production };
+  });
 export const checkoutServiceFn = createServerFn({ method: "GET" })
   .inputValidator((value: unknown) => z.object({ slug: z.string().min(1).max(100) }).parse(value))
   .handler(async ({ data }) => {
