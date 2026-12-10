@@ -29,6 +29,9 @@ import {
 
 const WHATSAPP_URL = "https://wa.me/6282132990498";
 
+/** Checkout and quotation pages are not built yet: hand the request to WhatsApp. */
+const waLink = (message: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+
 export const Route = createFileRoute("/tarif")({
   head: () =>
     withPageSeo("/tarif", {
@@ -143,18 +146,20 @@ function ServiceCard({ service }: { service: Service }) {
         {formatServicePrice(service.harga)}
       </p>
       <div className="mt-auto pt-6">
-        <Button
-          type="button"
-          size="lg"
-          className="w-full rounded-full"
-          disabled
-          title="Pembayaran online segera hadir"
-          aria-describedby={`checkout-status-${service.slug}`}
-        >
-          Pesan &amp; Bayar
+        <Button asChild size="lg" className="w-full rounded-full">
+          <a
+            href={waLink(
+              `Halo Talenta Mulia, saya ingin memesan ${service.nama} (${formatServicePrice(service.harga)}).`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={trackWhatsAppHandoff}
+          >
+            <MessageCircle aria-hidden="true" /> Pesan &amp; Bayar
+          </a>
         </Button>
-        <p id={`checkout-status-${service.slug}`} className="mt-2 text-center text-xs text-muted-foreground">
-          Pembayaran online segera hadir
+        <p className="mt-2 text-center text-xs text-muted-foreground">
+          Pemesanan dikonfirmasi admin via WhatsApp
         </p>
       </div>
     </article>
@@ -204,7 +209,7 @@ function TarifPage() {
             <PageH1Text>Tarif Layanan Psikologi Talenta Mulia</PageH1Text>
           </h1>
           <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-            Biaya jelas sejak awal. Pilih layanan, bayar aman secara online, lalu tim kami menghubungi Anda untuk menjadwalkan sesi.
+            Biaya jelas sejak awal. Pilih layanan, hubungi kami lewat WhatsApp, lalu tim kami menghubungi Anda untuk menjadwalkan sesi.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" className="rounded-full px-7">
@@ -269,10 +274,19 @@ function TarifPage() {
                 <p className="mx-auto mt-3 max-w-3xl leading-relaxed text-muted-foreground">
                   Tarif dapat disesuaikan dengan kebutuhan dan ruang lingkup asesmen perusahaan. Lebih dari 100 peserta atau kebutuhan khusus? Hubungi kami.
                 </p>
-                <Button type="button" size="lg" className="mt-5 rounded-full" disabled title="Halaman penawaran segera hadir">
-                  Minta Penawaran
+                <Button asChild size="lg" className="mt-5 rounded-full">
+                  <a
+                    href={waLink(
+                      "Halo Talenta Mulia, saya ingin meminta penawaran psikotes untuk perusahaan.",
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={trackWhatsAppHandoff}
+                  >
+                    <MessageCircle aria-hidden="true" /> Minta Penawaran
+                  </a>
                 </Button>
-                <p className="mt-2 text-xs text-muted-foreground">Formulir penawaran segera hadir</p>
+                <p className="mt-2 text-xs text-muted-foreground">Penawaran dikirim admin via WhatsApp</p>
               </div>
             </TabsContent>
           </Tabs>

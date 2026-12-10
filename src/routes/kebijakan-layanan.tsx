@@ -1,26 +1,24 @@
 import { PageH1Text } from "@/components/site/PageH1Text";
+import { SERVICE_POLICY_SECTIONS } from "@/data/policies";
 import { withPageSeo } from "@/lib/page-seo";
 import { canonicalLink, ogUrl } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/structured-data";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+const TITLE = "Kebijakan Layanan | Talenta Mulia";
+const DESC =
+  "Aturan jadwal, reschedule, pembatalan, dan refund layanan Talenta Mulia: batas 24 jam sebelum sesi, besaran refund, sesi online Zoom/Google Meet, dan proses refund maksimal 14 hari kerja.";
+
 export const Route = createFileRoute("/kebijakan-layanan")({
   head: () =>
     withPageSeo("/kebijakan-layanan", {
       meta: [
-        { title: "Kebijakan Layanan | PT Talenta Mulia Indonesia" },
-        {
-          name: "description",
-          content: "Kebijakan pemesanan, pembayaran, penjadwalan, dan pelaksanaan layanan PT Talenta Mulia Indonesia.",
-        },
-        { property: "og:title", content: "Kebijakan Layanan | PT Talenta Mulia Indonesia" },
-        {
-          property: "og:description",
-          content: "Kebijakan pemesanan, pembayaran, penjadwalan, dan pelaksanaan layanan PT Talenta Mulia Indonesia.",
-        },
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "robots", content: "noindex, follow" },
         ogUrl("/kebijakan-layanan"),
       ],
       links: [canonicalLink("/kebijakan-layanan")],
@@ -37,17 +35,49 @@ function KebijakanLayananPage() {
         <span className="mx-2">&gt;</span>
         <span className="text-primary">Kebijakan Layanan</span>
       </nav>
+
       <h1 className="mt-6 font-heading text-3xl font-bold text-primary md:text-4xl">
         <PageH1Text>Kebijakan Layanan Talenta Mulia</PageH1Text>
       </h1>
       <p className="mt-4 leading-relaxed text-muted-foreground">
-        [ISI: teks Kebijakan Layanan dari pemilik; lampiran brief berhenti sebelum bagian ini.]
+        Kebijakan ini berlaku untuk pemesanan dan pelaksanaan layanan Talenta Mulia: penjadwalan,
+        perubahan jadwal, pembatalan, refund, dan pelaksanaan sesi.
       </p>
+
+      <div className="mt-10 space-y-8">
+        {SERVICE_POLICY_SECTIONS.map((s) => (
+          <div key={s.heading}>
+            <h2 className="font-heading text-lg font-semibold text-primary">{s.heading}</h2>
+            {s.paragraphs.map((p) => (
+              <p key={p} className="mt-2 leading-relaxed text-muted-foreground">
+                {p}
+              </p>
+            ))}
+            {s.points ? (
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+                {s.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        ))}
+      </div>
+
       <p className="mt-12 text-sm text-muted-foreground">
-        Sementara itu, Anda dapat membaca{" "}
-        <Link to="/syarat-ketentuan" className="font-medium text-brand-blue hover:underline">Syarat &amp; Ketentuan</Link>
-        {" "}atau{" "}
-        <Link to="/kontak" className="font-medium text-brand-blue hover:underline">menghubungi kami</Link>.
+        Pertanyaan tentang pemesanan?{" "}
+        <Link to="/kontak" className="font-medium text-brand-blue hover:underline">
+          Hubungi kami
+        </Link>
+        . Lihat juga{" "}
+        <Link to="/kebijakan-privasi" className="font-medium text-brand-blue hover:underline">
+          Kebijakan Privasi
+        </Link>
+        {" "}dan{" "}
+        <Link to="/syarat-ketentuan" className="font-medium text-brand-blue hover:underline">
+          Syarat &amp; Ketentuan
+        </Link>
+        .
       </p>
     </section>
   );

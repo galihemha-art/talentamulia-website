@@ -44,6 +44,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/testimoni", changefreq: "monthly", priority: "0.6" },
           { path: "/kontak", changefreq: "monthly", priority: "0.9" },
           { path: "/tarif", changefreq: "monthly", priority: "0.8" },
+          { path: "/kebijakan-layanan", changefreq: "yearly", priority: "0.3" },
           { path: "/kebijakan-privasi", changefreq: "yearly", priority: "0.3" },
           { path: "/syarat-ketentuan", changefreq: "yearly", priority: "0.3" },
           { path: "/program/mpp", changefreq: "monthly", priority: "0.8" },

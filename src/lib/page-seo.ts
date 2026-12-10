@@ -282,13 +282,15 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   "/kebijakan-layanan": {
     h1: "Kebijakan Layanan Talenta Mulia",
-    title: "Kebijakan Layanan | PT Talenta Mulia Indonesia",
-    description: "Kebijakan pemesanan, pembayaran, penjadwalan, dan pelaksanaan layanan PT Talenta Mulia Indonesia.",
+    title: "Kebijakan Layanan | Talenta Mulia",
+    description:
+      "Aturan jadwal, reschedule, pembatalan, dan refund layanan Talenta Mulia: batas 24 jam sebelum sesi, besaran refund, sesi online Zoom/Google Meet, dan proses refund maksimal 14 hari kerja.",
   },
   "/kebijakan-privasi": {
     h1: "Kebijakan Privasi Talenta Mulia",
-    title: "Kebijakan Privasi | PT Talenta Mulia Indonesia",
-    description: "Kebijakan privasi PT Talenta Mulia Indonesia menjelaskan data pribadi yang dikumpulkan, cara penggunaan, penyimpanan, dan hak Anda atas data tersebut.",
+    title: "Kebijakan Privasi | Talenta Mulia",
+    description:
+      "Kebijakan privasi Talenta Mulia: data pemesan dan peserta yang dikumpulkan, tujuan pemrosesan, kerahasiaan hasil layanan sesuai Kode Etik Psikologi Indonesia, pihak ketiga, dan hak Anda menurut UU PDP.",
   },
   "/syarat-ketentuan": {
     h1: "Syarat dan Ketentuan Layanan Talenta Mulia",
