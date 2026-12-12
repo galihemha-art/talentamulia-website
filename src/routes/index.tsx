@@ -247,10 +247,10 @@ const FAQ = [
 ];
 
 const HERO_PROFILS = [
-  { img: maulidah, srcSet: maulidahImage.srcSet, name: "Maulidah Muflichah, M.Psi., Psikolog., CHt.", badge: "Founder · Psikolog" },
-  { img: eka, srcSet: ekaImage.srcSet, name: "Eka Rachmawaty, M.M., PCC", badge: "Mitra · Konsultan Kepemimpinan & Organisasi" },
-  { img: hilda, srcSet: hildaImage.srcSet, name: "Hilda Rosa Ainiyah, S.Psi., M.Psi., Psikolog", badge: "Mitra · Psikolog Klinis" },
-  { img: mamluatul, srcSet: mamluatulImage.srcSet, name: "Mamluatul Khoiriyah, M.Psi., Psikolog", badge: "Mitra · Psikolog – Konseling, SEFT & Parenting" },
+  { img: maulidah, srcSet: maulidahImage.srcSet, name: "Maulidah Muflichah, M.Psi., Psikolog., CHt.", badge: "Psikolog" },
+  { img: eka, srcSet: ekaImage.srcSet, name: "Eka Rachmawaty, M.M., PCC", badge: "Konsultan Kepemimpinan & Organisasi" },
+  { img: hilda, srcSet: hildaImage.srcSet, name: "Hilda Rosa Ainiyah, S.Psi., M.Psi., Psikolog", badge: "Psikolog Klinis" },
+  { img: mamluatul, srcSet: mamluatulImage.srcSet, name: "Mamluatul Khoiriyah, M.Psi., Psikolog", badge: "Psikolog – Konseling, SEFT & Parenting" },
 ];
 
 const TOKOH_SENTRAL = [
