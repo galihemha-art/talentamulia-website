@@ -95,7 +95,7 @@ export function saveAnalyticsChoice(accepted: boolean) {
 export function contactClickEvent(href: string, directionsButton = false): "click_whatsapp" | "click_call" | "click_directions" | null {
   if (/^tel:/i.test(href)) return "click_call";
   try {
-    const url = new URL(href, "https://www.talentamulia.co.id");
+    const url = new URL(href, "https://talentamulia.co.id");
     if (url.protocol === "https:" && url.hostname === "wa.me") return "click_whatsapp";
     if (directionsButton && url.protocol === "https:" && ["maps.app.goo.gl", "maps.google.com", "www.google.com"].includes(url.hostname)) return "click_directions";
   } catch { /* Invalid URLs are not analytics events. */ }
