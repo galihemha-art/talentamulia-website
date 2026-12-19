@@ -1,52 +1,33 @@
+import { PageH1Text } from "@/components/site/PageH1Text";
+import { PRIVACY_POLICY_SECTIONS } from "@/data/policies";
+import { withPageSeo } from "@/lib/page-seo";
 import { canonicalLink, ogUrl } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/structured-data";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-const TITLE = "Kebijakan Privasi — Talenta Mulia Sidoarjo, Jawa Timur";
+const TITLE = "Kebijakan Privasi | Talenta Mulia";
 const DESC =
-  "Kebijakan privasi Talenta Mulia: bagaimana kami mengumpulkan, menggunakan, dan melindungi data pribadi klien layanan psikologi, kesehatan, dan kepemimpinan.";
+  "Kebijakan privasi Talenta Mulia: data pemesan dan peserta yang dikumpulkan, tujuan pemrosesan, kerahasiaan hasil layanan sesuai Kode Etik Psikologi Indonesia, pihak ketiga, dan hak Anda menurut UU PDP.";
 
 export const Route = createFileRoute("/kebijakan-privasi")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ogUrl("/kebijakan-privasi"),
-    ],
-    links: [canonicalLink("/kebijakan-privasi")],
-    scripts: [
-      jsonLd(breadcrumbSchema([{ name: "Kebijakan Privasi", path: "/kebijakan-privasi" }])),
-    ],
-  }),
+  head: () =>
+    withPageSeo("/kebijakan-privasi", {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ogUrl("/kebijakan-privasi"),
+      ],
+      links: [canonicalLink("/kebijakan-privasi")],
+      scripts: [
+        jsonLd(breadcrumbSchema([{ name: "Kebijakan Privasi", path: "/kebijakan-privasi" }])),
+      ],
+    }),
   component: Page,
 });
-
-const SECTIONS = [
-  {
-    h: "Data yang kami kumpulkan",
-    p: "Kami mengumpulkan data yang Anda kirimkan melalui formulir kontak, permintaan proposal, dan pendaftaran layanan: nama, email, nomor WhatsApp, nama organisasi, serta keterangan kebutuhan layanan.",
-  },
-  {
-    h: "Penggunaan data",
-    p: "Data digunakan semata-mata untuk menindaklanjuti permintaan Anda, menyusun penawaran layanan, dan menjalankan proses asesmen, konseling, coaching, atau pelatihan yang disepakati.",
-  },
-  {
-    h: "Kerahasiaan data psikologis dan medis",
-    p: "Hasil pemeriksaan psikologi, konseling, dan konsultasi kesehatan bersifat rahasia dan hanya dibuka kepada pihak yang Anda setujui, sesuai kode etik psikologi dan kedokteran yang berlaku di Indonesia.",
-  },
-  {
-    h: "Penyimpanan dan keamanan",
-    p: "Dokumen dan catatan disimpan secara terbatas dengan akses hanya untuk profesional yang menangani kasus Anda, dan disimpan selama diperlukan untuk kepentingan layanan serta ketentuan hukum.",
-  },
-  {
-    h: "Hak Anda",
-    p: "Anda berhak meminta akses, koreksi, atau penghapusan data pribadi Anda dengan menghubungi kami melalui halaman Kontak.",
-  },
-];
 
 function Page() {
   return (
@@ -60,18 +41,30 @@ function Page() {
       </nav>
 
       <h1 className="mt-6 font-heading text-3xl font-bold text-primary md:text-4xl">
-        Kebijakan Privasi
+        <PageH1Text>Kebijakan Privasi Talenta Mulia</PageH1Text>
       </h1>
-      <p className="mt-4 text-muted-foreground">
-        Talenta Mulia menghormati privasi setiap klien organisasi maupun individu. Halaman ini
-        menjelaskan bagaimana data Anda kami kelola.
+      <p className="mt-4 leading-relaxed text-muted-foreground">
+        PT Talenta Mulia Indonesia menghormati privasi setiap klien individu maupun organisasi.
+        Halaman ini menjelaskan data apa yang kami kumpulkan, bagaimana kami menggunakannya, dan
+        hak Anda atas data tersebut.
       </p>
 
       <div className="mt-10 space-y-8">
-        {SECTIONS.map((s) => (
-          <div key={s.h}>
-            <h2 className="font-heading text-lg font-semibold text-primary">{s.h}</h2>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{s.p}</p>
+        {PRIVACY_POLICY_SECTIONS.map((s) => (
+          <div key={s.heading}>
+            <h2 className="font-heading text-lg font-semibold text-primary">{s.heading}</h2>
+            {s.paragraphs.map((p) => (
+              <p key={p} className="mt-2 leading-relaxed text-muted-foreground">
+                {p}
+              </p>
+            ))}
+            {s.points ? (
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+                {s.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         ))}
       </div>
@@ -80,6 +73,10 @@ function Page() {
         Pertanyaan tentang kebijakan ini?{" "}
         <Link to="/kontak" className="font-medium text-brand-blue hover:underline">
           Hubungi kami
+        </Link>
+        . Lihat juga{" "}
+        <Link to="/kebijakan-layanan" className="font-medium text-brand-blue hover:underline">
+          Kebijakan Layanan
         </Link>
         .
       </p>

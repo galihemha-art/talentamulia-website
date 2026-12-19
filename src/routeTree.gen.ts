@@ -10,40 +10,81 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ArtikelRouteImport } from './routes/artikel'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AyahHadirRouteImport } from './routes/ayah-hadir'
+import { Route as DetoxGadgetRouteImport } from './routes/detox-gadget'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as IndustriRouteImport } from './routes/industri'
+import { Route as JadwalKonsultasiRouteImport } from './routes/jadwal-konsultasi'
+import { Route as KebijakanLayananRouteImport } from './routes/kebijakan-layanan'
 import { Route as KebijakanPrivasiRouteImport } from './routes/kebijakan-privasi'
 import { Route as KesehatanRouteImport } from './routes/kesehatan'
+import { Route as KonselingBurnoutRouteImport } from './routes/konseling-burnout'
+import { Route as KonselingKeluargaRouteImport } from './routes/konseling-keluarga'
+import { Route as KonselingPranikahRouteImport } from './routes/konseling-pranikah'
+import { Route as KonsultasiPsikologOnlineRouteImport } from './routes/konsultasi-psikolog-online'
 import { Route as KontakRouteImport } from './routes/kontak'
 import { Route as LayananIndividuRouteImport } from './routes/layanan-individu'
 import { Route as PelatihanRouteImport } from './routes/pelatihan'
+import { Route as PenawaranRouteImport } from './routes/penawaran'
 import { Route as ProfessionalsRouteImport } from './routes/professionals'
 import { Route as ProgramRouteImport } from './routes/program'
+import { Route as PsikologAnakRouteImport } from './routes/psikolog-anak'
+import { Route as RekrutTepatRouteImport } from './routes/rekrut-tepat'
+import { Route as RiswayRouteImport } from './routes/risway'
+import { Route as SiapSdRouteImport } from './routes/siap-sd'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolusiKorporatRouteImport } from './routes/solusi-korporat'
 import { Route as SyaratKetentuanRouteImport } from './routes/syarat-ketentuan'
+import { Route as TarifRouteImport } from './routes/tarif'
 import { Route as TentangKamiRouteImport } from './routes/tentang-kami'
+import { Route as TesMinatBakatRouteImport } from './routes/tes-minat-bakat'
 import { Route as TestimoniRouteImport } from './routes/testimoni'
 import { Route as TokohSentralRouteImport } from './routes/tokoh-sentral'
 import { Route as ArtikelIndexRouteImport } from './routes/artikel.index'
 import { Route as ArtikelSlugRouteImport } from './routes/artikel.$slug'
+import { Route as CheckoutSlugRouteImport } from './routes/checkout.$slug'
 import { Route as IndustriIndexRouteImport } from './routes/industri.index'
 import { Route as IndustriSlugRouteImport } from './routes/industri.$slug'
 import { Route as LayananSlugRouteImport } from './routes/layanan.$slug'
+import { Route as PembayaranGagalRouteImport } from './routes/pembayaran.gagal'
+import { Route as PembayaranSelesaiRouteImport } from './routes/pembayaran.selesai'
 import { Route as ProgramIndexRouteImport } from './routes/program.index'
 import { Route as ProgramMppRouteImport } from './routes/program.mpp'
 import { Route as TentangKamiIndexRouteImport } from './routes/tentang-kami.index'
 import { Route as TentangKamiLegalitasRouteImport } from './routes/tentang-kami.legalitas'
+import { Route as AuthenticatedAdminPesananRouteImport } from './routes/_authenticated/admin.pesanan'
+import { Route as ApiPublicMidtransWebhookRouteImport } from './routes/api/public/midtrans-webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArtikelRoute = ArtikelRouteImport.update({
   id: '/artikel',
   path: '/artikel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AyahHadirRoute = AyahHadirRouteImport.update({
+  id: '/ayah-hadir',
+  path: '/ayah-hadir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DetoxGadgetRoute = DetoxGadgetRouteImport.update({
+  id: '/detox-gadget',
+  path: '/detox-gadget',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -56,6 +97,16 @@ const IndustriRoute = IndustriRouteImport.update({
   path: '/industri',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JadwalKonsultasiRoute = JadwalKonsultasiRouteImport.update({
+  id: '/jadwal-konsultasi',
+  path: '/jadwal-konsultasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KebijakanLayananRoute = KebijakanLayananRouteImport.update({
+  id: '/kebijakan-layanan',
+  path: '/kebijakan-layanan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const KebijakanPrivasiRoute = KebijakanPrivasiRouteImport.update({
   id: '/kebijakan-privasi',
   path: '/kebijakan-privasi',
@@ -66,6 +117,27 @@ const KesehatanRoute = KesehatanRouteImport.update({
   path: '/kesehatan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KonselingBurnoutRoute = KonselingBurnoutRouteImport.update({
+  id: '/konseling-burnout',
+  path: '/konseling-burnout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KonselingKeluargaRoute = KonselingKeluargaRouteImport.update({
+  id: '/konseling-keluarga',
+  path: '/konseling-keluarga',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KonselingPranikahRoute = KonselingPranikahRouteImport.update({
+  id: '/konseling-pranikah',
+  path: '/konseling-pranikah',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KonsultasiPsikologOnlineRoute =
+  KonsultasiPsikologOnlineRouteImport.update({
+    id: '/konsultasi-psikolog-online',
+    path: '/konsultasi-psikolog-online',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const KontakRoute = KontakRouteImport.update({
   id: '/kontak',
   path: '/kontak',
@@ -81,6 +153,11 @@ const PelatihanRoute = PelatihanRouteImport.update({
   path: '/pelatihan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PenawaranRoute = PenawaranRouteImport.update({
+  id: '/penawaran',
+  path: '/penawaran',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfessionalsRoute = ProfessionalsRouteImport.update({
   id: '/professionals',
   path: '/professionals',
@@ -89,6 +166,26 @@ const ProfessionalsRoute = ProfessionalsRouteImport.update({
 const ProgramRoute = ProgramRouteImport.update({
   id: '/program',
   path: '/program',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PsikologAnakRoute = PsikologAnakRouteImport.update({
+  id: '/psikolog-anak',
+  path: '/psikolog-anak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RekrutTepatRoute = RekrutTepatRouteImport.update({
+  id: '/rekrut-tepat',
+  path: '/rekrut-tepat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiswayRoute = RiswayRouteImport.update({
+  id: '/risway',
+  path: '/risway',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiapSdRoute = SiapSdRouteImport.update({
+  id: '/siap-sd',
+  path: '/siap-sd',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -106,9 +203,19 @@ const SyaratKetentuanRoute = SyaratKetentuanRouteImport.update({
   path: '/syarat-ketentuan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TarifRoute = TarifRouteImport.update({
+  id: '/tarif',
+  path: '/tarif',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TentangKamiRoute = TentangKamiRouteImport.update({
   id: '/tentang-kami',
   path: '/tentang-kami',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TesMinatBakatRoute = TesMinatBakatRouteImport.update({
+  id: '/tes-minat-bakat',
+  path: '/tes-minat-bakat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestimoniRoute = TestimoniRouteImport.update({
@@ -131,6 +238,11 @@ const ArtikelSlugRoute = ArtikelSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ArtikelRoute,
 } as any)
+const CheckoutSlugRoute = CheckoutSlugRouteImport.update({
+  id: '/checkout/$slug',
+  path: '/checkout/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndustriIndexRoute = IndustriIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -144,6 +256,16 @@ const IndustriSlugRoute = IndustriSlugRouteImport.update({
 const LayananSlugRoute = LayananSlugRouteImport.update({
   id: '/layanan/$slug',
   path: '/layanan/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PembayaranGagalRoute = PembayaranGagalRouteImport.update({
+  id: '/pembayaran/gagal',
+  path: '/pembayaran/gagal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PembayaranSelesaiRoute = PembayaranSelesaiRouteImport.update({
+  id: '/pembayaran/selesai',
+  path: '/pembayaran/selesai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramIndexRoute = ProgramIndexRouteImport.update({
@@ -166,190 +288,351 @@ const TentangKamiLegalitasRoute = TentangKamiLegalitasRouteImport.update({
   path: '/legalitas',
   getParentRoute: () => TentangKamiRoute,
 } as any)
+const AuthenticatedAdminPesananRoute =
+  AuthenticatedAdminPesananRouteImport.update({
+    id: '/admin/pesanan',
+    path: '/admin/pesanan',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicMidtransWebhookRoute =
+  ApiPublicMidtransWebhookRouteImport.update({
+    id: '/api/public/midtrans-webhook',
+    path: '/api/public/midtrans-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/artikel': typeof ArtikelRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/ayah-hadir': typeof AyahHadirRoute
+  '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
   '/industri': typeof IndustriRouteWithChildren
+  '/jadwal-konsultasi': typeof JadwalKonsultasiRoute
+  '/kebijakan-layanan': typeof KebijakanLayananRoute
   '/kebijakan-privasi': typeof KebijakanPrivasiRoute
   '/kesehatan': typeof KesehatanRoute
+  '/konseling-burnout': typeof KonselingBurnoutRoute
+  '/konseling-keluarga': typeof KonselingKeluargaRoute
+  '/konseling-pranikah': typeof KonselingPranikahRoute
+  '/konsultasi-psikolog-online': typeof KonsultasiPsikologOnlineRoute
   '/kontak': typeof KontakRoute
   '/layanan-individu': typeof LayananIndividuRoute
   '/pelatihan': typeof PelatihanRoute
+  '/penawaran': typeof PenawaranRoute
   '/professionals': typeof ProfessionalsRoute
   '/program': typeof ProgramRouteWithChildren
+  '/psikolog-anak': typeof PsikologAnakRoute
+  '/rekrut-tepat': typeof RekrutTepatRoute
+  '/risway': typeof RiswayRoute
+  '/siap-sd': typeof SiapSdRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solusi-korporat': typeof SolusiKorporatRoute
   '/syarat-ketentuan': typeof SyaratKetentuanRoute
+  '/tarif': typeof TarifRoute
   '/tentang-kami': typeof TentangKamiRouteWithChildren
+  '/tes-minat-bakat': typeof TesMinatBakatRoute
   '/testimoni': typeof TestimoniRoute
   '/tokoh-sentral': typeof TokohSentralRoute
   '/artikel/$slug': typeof ArtikelSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/industri/$slug': typeof IndustriSlugRoute
   '/layanan/$slug': typeof LayananSlugRoute
+  '/pembayaran/gagal': typeof PembayaranGagalRoute
+  '/pembayaran/selesai': typeof PembayaranSelesaiRoute
   '/program/mpp': typeof ProgramMppRoute
   '/tentang-kami/legalitas': typeof TentangKamiLegalitasRoute
   '/artikel/': typeof ArtikelIndexRoute
   '/industri/': typeof IndustriIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/tentang-kami/': typeof TentangKamiIndexRoute
+  '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
+  '/api/public/midtrans-webhook': typeof ApiPublicMidtransWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/ayah-hadir': typeof AyahHadirRoute
+  '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
+  '/jadwal-konsultasi': typeof JadwalKonsultasiRoute
+  '/kebijakan-layanan': typeof KebijakanLayananRoute
   '/kebijakan-privasi': typeof KebijakanPrivasiRoute
   '/kesehatan': typeof KesehatanRoute
+  '/konseling-burnout': typeof KonselingBurnoutRoute
+  '/konseling-keluarga': typeof KonselingKeluargaRoute
+  '/konseling-pranikah': typeof KonselingPranikahRoute
+  '/konsultasi-psikolog-online': typeof KonsultasiPsikologOnlineRoute
   '/kontak': typeof KontakRoute
   '/layanan-individu': typeof LayananIndividuRoute
   '/pelatihan': typeof PelatihanRoute
+  '/penawaran': typeof PenawaranRoute
   '/professionals': typeof ProfessionalsRoute
+  '/psikolog-anak': typeof PsikologAnakRoute
+  '/rekrut-tepat': typeof RekrutTepatRoute
+  '/risway': typeof RiswayRoute
+  '/siap-sd': typeof SiapSdRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solusi-korporat': typeof SolusiKorporatRoute
   '/syarat-ketentuan': typeof SyaratKetentuanRoute
+  '/tarif': typeof TarifRoute
+  '/tes-minat-bakat': typeof TesMinatBakatRoute
   '/testimoni': typeof TestimoniRoute
   '/tokoh-sentral': typeof TokohSentralRoute
   '/artikel/$slug': typeof ArtikelSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/industri/$slug': typeof IndustriSlugRoute
   '/layanan/$slug': typeof LayananSlugRoute
+  '/pembayaran/gagal': typeof PembayaranGagalRoute
+  '/pembayaran/selesai': typeof PembayaranSelesaiRoute
   '/program/mpp': typeof ProgramMppRoute
   '/tentang-kami/legalitas': typeof TentangKamiLegalitasRoute
   '/artikel': typeof ArtikelIndexRoute
   '/industri': typeof IndustriIndexRoute
   '/program': typeof ProgramIndexRoute
   '/tentang-kami': typeof TentangKamiIndexRoute
+  '/admin/pesanan': typeof AuthenticatedAdminPesananRoute
+  '/api/public/midtrans-webhook': typeof ApiPublicMidtransWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/artikel': typeof ArtikelRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/ayah-hadir': typeof AyahHadirRoute
+  '/detox-gadget': typeof DetoxGadgetRoute
   '/faq': typeof FaqRoute
   '/industri': typeof IndustriRouteWithChildren
+  '/jadwal-konsultasi': typeof JadwalKonsultasiRoute
+  '/kebijakan-layanan': typeof KebijakanLayananRoute
   '/kebijakan-privasi': typeof KebijakanPrivasiRoute
   '/kesehatan': typeof KesehatanRoute
+  '/konseling-burnout': typeof KonselingBurnoutRoute
+  '/konseling-keluarga': typeof KonselingKeluargaRoute
+  '/konseling-pranikah': typeof KonselingPranikahRoute
+  '/konsultasi-psikolog-online': typeof KonsultasiPsikologOnlineRoute
   '/kontak': typeof KontakRoute
   '/layanan-individu': typeof LayananIndividuRoute
   '/pelatihan': typeof PelatihanRoute
+  '/penawaran': typeof PenawaranRoute
   '/professionals': typeof ProfessionalsRoute
   '/program': typeof ProgramRouteWithChildren
+  '/psikolog-anak': typeof PsikologAnakRoute
+  '/rekrut-tepat': typeof RekrutTepatRoute
+  '/risway': typeof RiswayRoute
+  '/siap-sd': typeof SiapSdRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solusi-korporat': typeof SolusiKorporatRoute
   '/syarat-ketentuan': typeof SyaratKetentuanRoute
+  '/tarif': typeof TarifRoute
   '/tentang-kami': typeof TentangKamiRouteWithChildren
+  '/tes-minat-bakat': typeof TesMinatBakatRoute
   '/testimoni': typeof TestimoniRoute
   '/tokoh-sentral': typeof TokohSentralRoute
   '/artikel/$slug': typeof ArtikelSlugRoute
+  '/checkout/$slug': typeof CheckoutSlugRoute
   '/industri/$slug': typeof IndustriSlugRoute
   '/layanan/$slug': typeof LayananSlugRoute
+  '/pembayaran/gagal': typeof PembayaranGagalRoute
+  '/pembayaran/selesai': typeof PembayaranSelesaiRoute
   '/program/mpp': typeof ProgramMppRoute
   '/tentang-kami/legalitas': typeof TentangKamiLegalitasRoute
   '/artikel/': typeof ArtikelIndexRoute
   '/industri/': typeof IndustriIndexRoute
   '/program/': typeof ProgramIndexRoute
   '/tentang-kami/': typeof TentangKamiIndexRoute
+  '/_authenticated/admin/pesanan': typeof AuthenticatedAdminPesananRoute
+  '/api/public/midtrans-webhook': typeof ApiPublicMidtransWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/artikel'
+    | '/auth'
+    | '/ayah-hadir'
+    | '/detox-gadget'
     | '/faq'
     | '/industri'
+    | '/jadwal-konsultasi'
+    | '/kebijakan-layanan'
     | '/kebijakan-privasi'
     | '/kesehatan'
+    | '/konseling-burnout'
+    | '/konseling-keluarga'
+    | '/konseling-pranikah'
+    | '/konsultasi-psikolog-online'
     | '/kontak'
     | '/layanan-individu'
     | '/pelatihan'
+    | '/penawaran'
     | '/professionals'
     | '/program'
+    | '/psikolog-anak'
+    | '/rekrut-tepat'
+    | '/risway'
+    | '/siap-sd'
     | '/sitemap.xml'
     | '/solusi-korporat'
     | '/syarat-ketentuan'
+    | '/tarif'
     | '/tentang-kami'
+    | '/tes-minat-bakat'
     | '/testimoni'
     | '/tokoh-sentral'
     | '/artikel/$slug'
+    | '/checkout/$slug'
     | '/industri/$slug'
     | '/layanan/$slug'
+    | '/pembayaran/gagal'
+    | '/pembayaran/selesai'
     | '/program/mpp'
     | '/tentang-kami/legalitas'
     | '/artikel/'
     | '/industri/'
     | '/program/'
     | '/tentang-kami/'
+    | '/admin/pesanan'
+    | '/api/public/midtrans-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
+    | '/ayah-hadir'
+    | '/detox-gadget'
     | '/faq'
+    | '/jadwal-konsultasi'
+    | '/kebijakan-layanan'
     | '/kebijakan-privasi'
     | '/kesehatan'
+    | '/konseling-burnout'
+    | '/konseling-keluarga'
+    | '/konseling-pranikah'
+    | '/konsultasi-psikolog-online'
     | '/kontak'
     | '/layanan-individu'
     | '/pelatihan'
+    | '/penawaran'
     | '/professionals'
+    | '/psikolog-anak'
+    | '/rekrut-tepat'
+    | '/risway'
+    | '/siap-sd'
     | '/sitemap.xml'
     | '/solusi-korporat'
     | '/syarat-ketentuan'
+    | '/tarif'
+    | '/tes-minat-bakat'
     | '/testimoni'
     | '/tokoh-sentral'
     | '/artikel/$slug'
+    | '/checkout/$slug'
     | '/industri/$slug'
     | '/layanan/$slug'
+    | '/pembayaran/gagal'
+    | '/pembayaran/selesai'
     | '/program/mpp'
     | '/tentang-kami/legalitas'
     | '/artikel'
     | '/industri'
     | '/program'
     | '/tentang-kami'
+    | '/admin/pesanan'
+    | '/api/public/midtrans-webhook'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/artikel'
+    | '/auth'
+    | '/ayah-hadir'
+    | '/detox-gadget'
     | '/faq'
     | '/industri'
+    | '/jadwal-konsultasi'
+    | '/kebijakan-layanan'
     | '/kebijakan-privasi'
     | '/kesehatan'
+    | '/konseling-burnout'
+    | '/konseling-keluarga'
+    | '/konseling-pranikah'
+    | '/konsultasi-psikolog-online'
     | '/kontak'
     | '/layanan-individu'
     | '/pelatihan'
+    | '/penawaran'
     | '/professionals'
     | '/program'
+    | '/psikolog-anak'
+    | '/rekrut-tepat'
+    | '/risway'
+    | '/siap-sd'
     | '/sitemap.xml'
     | '/solusi-korporat'
     | '/syarat-ketentuan'
+    | '/tarif'
     | '/tentang-kami'
+    | '/tes-minat-bakat'
     | '/testimoni'
     | '/tokoh-sentral'
     | '/artikel/$slug'
+    | '/checkout/$slug'
     | '/industri/$slug'
     | '/layanan/$slug'
+    | '/pembayaran/gagal'
+    | '/pembayaran/selesai'
     | '/program/mpp'
     | '/tentang-kami/legalitas'
     | '/artikel/'
     | '/industri/'
     | '/program/'
     | '/tentang-kami/'
+    | '/_authenticated/admin/pesanan'
+    | '/api/public/midtrans-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ArtikelRoute: typeof ArtikelRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  AyahHadirRoute: typeof AyahHadirRoute
+  DetoxGadgetRoute: typeof DetoxGadgetRoute
   FaqRoute: typeof FaqRoute
   IndustriRoute: typeof IndustriRouteWithChildren
+  JadwalKonsultasiRoute: typeof JadwalKonsultasiRoute
+  KebijakanLayananRoute: typeof KebijakanLayananRoute
   KebijakanPrivasiRoute: typeof KebijakanPrivasiRoute
   KesehatanRoute: typeof KesehatanRoute
+  KonselingBurnoutRoute: typeof KonselingBurnoutRoute
+  KonselingKeluargaRoute: typeof KonselingKeluargaRoute
+  KonselingPranikahRoute: typeof KonselingPranikahRoute
+  KonsultasiPsikologOnlineRoute: typeof KonsultasiPsikologOnlineRoute
   KontakRoute: typeof KontakRoute
   LayananIndividuRoute: typeof LayananIndividuRoute
   PelatihanRoute: typeof PelatihanRoute
+  PenawaranRoute: typeof PenawaranRoute
   ProfessionalsRoute: typeof ProfessionalsRoute
   ProgramRoute: typeof ProgramRouteWithChildren
+  PsikologAnakRoute: typeof PsikologAnakRoute
+  RekrutTepatRoute: typeof RekrutTepatRoute
+  RiswayRoute: typeof RiswayRoute
+  SiapSdRoute: typeof SiapSdRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SolusiKorporatRoute: typeof SolusiKorporatRoute
   SyaratKetentuanRoute: typeof SyaratKetentuanRoute
+  TarifRoute: typeof TarifRoute
   TentangKamiRoute: typeof TentangKamiRouteWithChildren
+  TesMinatBakatRoute: typeof TesMinatBakatRoute
   TestimoniRoute: typeof TestimoniRoute
   TokohSentralRoute: typeof TokohSentralRoute
+  CheckoutSlugRoute: typeof CheckoutSlugRoute
   LayananSlugRoute: typeof LayananSlugRoute
+  PembayaranGagalRoute: typeof PembayaranGagalRoute
+  PembayaranSelesaiRoute: typeof PembayaranSelesaiRoute
+  ApiPublicMidtransWebhookRoute: typeof ApiPublicMidtransWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -361,11 +644,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/artikel': {
       id: '/artikel'
       path: '/artikel'
       fullPath: '/artikel'
       preLoaderRoute: typeof ArtikelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ayah-hadir': {
+      id: '/ayah-hadir'
+      path: '/ayah-hadir'
+      fullPath: '/ayah-hadir'
+      preLoaderRoute: typeof AyahHadirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/detox-gadget': {
+      id: '/detox-gadget'
+      path: '/detox-gadget'
+      fullPath: '/detox-gadget'
+      preLoaderRoute: typeof DetoxGadgetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -382,6 +693,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jadwal-konsultasi': {
+      id: '/jadwal-konsultasi'
+      path: '/jadwal-konsultasi'
+      fullPath: '/jadwal-konsultasi'
+      preLoaderRoute: typeof JadwalKonsultasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kebijakan-layanan': {
+      id: '/kebijakan-layanan'
+      path: '/kebijakan-layanan'
+      fullPath: '/kebijakan-layanan'
+      preLoaderRoute: typeof KebijakanLayananRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/kebijakan-privasi': {
       id: '/kebijakan-privasi'
       path: '/kebijakan-privasi'
@@ -394,6 +719,34 @@ declare module '@tanstack/react-router' {
       path: '/kesehatan'
       fullPath: '/kesehatan'
       preLoaderRoute: typeof KesehatanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/konseling-burnout': {
+      id: '/konseling-burnout'
+      path: '/konseling-burnout'
+      fullPath: '/konseling-burnout'
+      preLoaderRoute: typeof KonselingBurnoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/konseling-keluarga': {
+      id: '/konseling-keluarga'
+      path: '/konseling-keluarga'
+      fullPath: '/konseling-keluarga'
+      preLoaderRoute: typeof KonselingKeluargaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/konseling-pranikah': {
+      id: '/konseling-pranikah'
+      path: '/konseling-pranikah'
+      fullPath: '/konseling-pranikah'
+      preLoaderRoute: typeof KonselingPranikahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/konsultasi-psikolog-online': {
+      id: '/konsultasi-psikolog-online'
+      path: '/konsultasi-psikolog-online'
+      fullPath: '/konsultasi-psikolog-online'
+      preLoaderRoute: typeof KonsultasiPsikologOnlineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kontak': {
@@ -417,6 +770,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PelatihanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/penawaran': {
+      id: '/penawaran'
+      path: '/penawaran'
+      fullPath: '/penawaran'
+      preLoaderRoute: typeof PenawaranRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/professionals': {
       id: '/professionals'
       path: '/professionals'
@@ -429,6 +789,34 @@ declare module '@tanstack/react-router' {
       path: '/program'
       fullPath: '/program'
       preLoaderRoute: typeof ProgramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/psikolog-anak': {
+      id: '/psikolog-anak'
+      path: '/psikolog-anak'
+      fullPath: '/psikolog-anak'
+      preLoaderRoute: typeof PsikologAnakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rekrut-tepat': {
+      id: '/rekrut-tepat'
+      path: '/rekrut-tepat'
+      fullPath: '/rekrut-tepat'
+      preLoaderRoute: typeof RekrutTepatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risway': {
+      id: '/risway'
+      path: '/risway'
+      fullPath: '/risway'
+      preLoaderRoute: typeof RiswayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/siap-sd': {
+      id: '/siap-sd'
+      path: '/siap-sd'
+      fullPath: '/siap-sd'
+      preLoaderRoute: typeof SiapSdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -452,11 +840,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SyaratKetentuanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tarif': {
+      id: '/tarif'
+      path: '/tarif'
+      fullPath: '/tarif'
+      preLoaderRoute: typeof TarifRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tentang-kami': {
       id: '/tentang-kami'
       path: '/tentang-kami'
       fullPath: '/tentang-kami'
       preLoaderRoute: typeof TentangKamiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tes-minat-bakat': {
+      id: '/tes-minat-bakat'
+      path: '/tes-minat-bakat'
+      fullPath: '/tes-minat-bakat'
+      preLoaderRoute: typeof TesMinatBakatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/testimoni': {
@@ -487,6 +889,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtikelSlugRouteImport
       parentRoute: typeof ArtikelRoute
     }
+    '/checkout/$slug': {
+      id: '/checkout/$slug'
+      path: '/checkout/$slug'
+      fullPath: '/checkout/$slug'
+      preLoaderRoute: typeof CheckoutSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industri/': {
       id: '/industri/'
       path: '/'
@@ -506,6 +915,20 @@ declare module '@tanstack/react-router' {
       path: '/layanan/$slug'
       fullPath: '/layanan/$slug'
       preLoaderRoute: typeof LayananSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pembayaran/gagal': {
+      id: '/pembayaran/gagal'
+      path: '/pembayaran/gagal'
+      fullPath: '/pembayaran/gagal'
+      preLoaderRoute: typeof PembayaranGagalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pembayaran/selesai': {
+      id: '/pembayaran/selesai'
+      path: '/pembayaran/selesai'
+      fullPath: '/pembayaran/selesai'
+      preLoaderRoute: typeof PembayaranSelesaiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/program/': {
@@ -536,8 +959,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TentangKamiLegalitasRouteImport
       parentRoute: typeof TentangKamiRoute
     }
+    '/_authenticated/admin/pesanan': {
+      id: '/_authenticated/admin/pesanan'
+      path: '/admin/pesanan'
+      fullPath: '/admin/pesanan'
+      preLoaderRoute: typeof AuthenticatedAdminPesananRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/midtrans-webhook': {
+      id: '/api/public/midtrans-webhook'
+      path: '/api/public/midtrans-webhook'
+      fullPath: '/api/public/midtrans-webhook'
+      preLoaderRoute: typeof ApiPublicMidtransWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminPesananRoute: typeof AuthenticatedAdminPesananRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminPesananRoute: AuthenticatedAdminPesananRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface ArtikelRouteChildren {
   ArtikelSlugRoute: typeof ArtikelSlugRoute
@@ -595,23 +1043,44 @@ const TentangKamiRouteWithChildren = TentangKamiRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ArtikelRoute: ArtikelRouteWithChildren,
+  AuthRoute: AuthRoute,
+  AyahHadirRoute: AyahHadirRoute,
+  DetoxGadgetRoute: DetoxGadgetRoute,
   FaqRoute: FaqRoute,
   IndustriRoute: IndustriRouteWithChildren,
+  JadwalKonsultasiRoute: JadwalKonsultasiRoute,
+  KebijakanLayananRoute: KebijakanLayananRoute,
   KebijakanPrivasiRoute: KebijakanPrivasiRoute,
   KesehatanRoute: KesehatanRoute,
+  KonselingBurnoutRoute: KonselingBurnoutRoute,
+  KonselingKeluargaRoute: KonselingKeluargaRoute,
+  KonselingPranikahRoute: KonselingPranikahRoute,
+  KonsultasiPsikologOnlineRoute: KonsultasiPsikologOnlineRoute,
   KontakRoute: KontakRoute,
   LayananIndividuRoute: LayananIndividuRoute,
   PelatihanRoute: PelatihanRoute,
+  PenawaranRoute: PenawaranRoute,
   ProfessionalsRoute: ProfessionalsRoute,
   ProgramRoute: ProgramRouteWithChildren,
+  PsikologAnakRoute: PsikologAnakRoute,
+  RekrutTepatRoute: RekrutTepatRoute,
+  RiswayRoute: RiswayRoute,
+  SiapSdRoute: SiapSdRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SolusiKorporatRoute: SolusiKorporatRoute,
   SyaratKetentuanRoute: SyaratKetentuanRoute,
+  TarifRoute: TarifRoute,
   TentangKamiRoute: TentangKamiRouteWithChildren,
+  TesMinatBakatRoute: TesMinatBakatRoute,
   TestimoniRoute: TestimoniRoute,
   TokohSentralRoute: TokohSentralRoute,
+  CheckoutSlugRoute: CheckoutSlugRoute,
   LayananSlugRoute: LayananSlugRoute,
+  PembayaranGagalRoute: PembayaranGagalRoute,
+  PembayaranSelesaiRoute: PembayaranSelesaiRoute,
+  ApiPublicMidtransWebhookRoute: ApiPublicMidtransWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

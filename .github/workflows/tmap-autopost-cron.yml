@@ -1,0 +1,23 @@
+name: Talenta Auto Post cron
+
+on:
+  schedule:
+    - cron: "5,15,25,35,45,55 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Run Talenta Auto Post queue
+        env:
+          TMAP_TRIGGER_TOKEN: ${{ secrets.TMAP_TRIGGER_TOKEN }}
+        run: |
+          test -n "$TMAP_TRIGGER_TOKEN" || { echo "TMAP_TRIGGER_TOKEN belum diisi"; exit 1; }
+          curl -fsS --max-time 420 -X POST \
+            -H "x-tmap-token: $TMAP_TRIGGER_TOKEN" \
+            "https://cms.talentamulia.co.id/wp-json/tmap/v1/run"
